@@ -1,0 +1,19 @@
+\chapter{Reduction algorithms}
+
+Chapter 5 is formalised parametrically: the reduction hypergraph is defined
+for an arbitrary selected covering family rather than for the specific
+choices of Algorithms 6--9, which remain stubs (as do Algorithms 1--5).
+Propositions 5.1 (set-valued deduplication and neighbourhood form), 5.2
+(touching-cover form; the printed proof-map counterexample is ERRATA E21),
+5.3 (iterated Algorithm 9 reductions, corrected connectedness form; ERRATA
+E24), 5.4 (isomorphism invariance), and 5.5 (pullback of induced-subhypergraph
+partitions) are proved in \texttt{Chapter5/Basic.lean}; Lemma 5.1(i)/(ii)
+(set-valued $\mathrm{RE}$, E15 corrected to $\ge 2$), Remark 5.1, and
+Lemma 5.2 (parameterised Algorithm 9 tier cover, both directions) are also
+proved. The concrete tier cover is constructed from a 2-colouring of a
+spanning tree of $L(H)$ and strictly decreases the index cardinality when
+$H$ has at least two edges, giving termination of the iterated reduction.
+See \texttt{docs/GAPS.md} \S22 and \texttt{docs/TAGS.md} for all tags.
+(The earlier E7 claim that Algorithm 6 prints $\cap = \emptyset$ was an OCR
+artifact; 600 dpi crops confirm $\ne \emptyset$ and \texttt{while}
+$E \ne \emptyset$ in print.)

@@ -1,0 +1,46 @@
+\chapter{Applications}
+
+Chapter 7 surveys applications in prose. The formalisable
+constructions are defined in \texttt{Chapter7/Basic.lean}; the rest is
+modelling remarks (templates \S7.1.3 and database schemes \S7.1.5 use
+the same scope construction as \S7.1.4), an unspecified partition
+property (\S7.1.7), or Algorithm 10, which is out of scope (no stub decl).
+Conventions are in \texttt{docs/GAPS.md} \S24.
+
+\begin{definition}[Molecular hypergraph] \label{B7.1.1-def}
+\lean{Bretto.MultiHypergraph.IsMolecularHypergraph}
+\leanok
+A hypergraph for molecular structure: hyperedges of size $2$ are simple
+covalent bonds, of larger size polycentric bonds.
+\end{definition}
+
+\emph{Formalisation notes.} The book's ``hyperedges with
+$\deg(x)=2$'' is read as $|e|=2$ (\texttt{docs/GAPS.md} \S24).
+
+\begin{definition}[Forbidden-set hypergraph] \label{B7.1.2-def}
+\lean{Bretto.MultiHypergraph.minimalForbiddenHypergraph}
+\leanok
+For channel assignment: vertices are cells and hyperedges are the
+minimal sets of cells that cannot simultaneously use one channel.
+\end{definition}
+
+\begin{definition}[Constraint satisfaction hypergraph] \label{B7.1.4-def}
+\lean{Bretto.cspHypergraph}
+\leanok
+Vertices are the variables of a constraint satisfaction problem and
+hyperedges are the constraint scopes.
+\end{definition}
+
+\emph{Formalisation notes.} Scopes are finsets; the book's ordered
+lists are forgotten (\texttt{docs/GAPS.md} \S24).
+
+\begin{definition}[Image neighborhood hypergraph] \label{B7.1.6-def}
+\lean{Bretto.imageHypergraph}
+\leanok
+Pixels are vertices; the hyperedge at a pixel is the pixel together
+with its attribute neighborhood.
+\end{definition}
+
+\emph{Formalisation notes.} Distances are rational-valued here (the
+book's are real); the constant-$\alpha$ (INH) and adaptive-$\alpha$
+(IANH) forms share the construction (\texttt{docs/GAPS.md} \S24).

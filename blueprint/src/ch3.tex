@@ -1,0 +1,150 @@
+\chapter{Colourings}
+
+Colourings here assign colours so that no hyperedge of cardinality at
+least two is monochromatic; a strong colouring is injective on every
+hyperedge. The chromatic number $\chi(H)$ is $0$ exactly when the vertex
+finset is empty (\texttt{docs/GAPS.md} \S17).
+
+\begin{proposition}[Proposition 3.1] \label{B3.1-prop}
+\lean{Bretto.MultiHypergraph.chromaticNumber_mul_stabilityNumber_ge_order}
+\leanok
+For a hypergraph with nonempty, loop-free hyperedges, the order is at most
+the product of the chromatic number and the stability number.
+\end{proposition}
+
+\begin{proposition}[Proposition 3.2] \label{B3.2-prop}
+\lean{Bretto.MultiHypergraph.chromaticNumber_add_stabilityNumber_le_order_add_one}
+\leanok
+For every hypergraph, the chromatic number plus the stability number is at
+most the order plus one.
+\end{proposition}
+
+\begin{corollary}[Corollary 3.1] \label{B3.1-cor}
+\lean{Bretto.MultiHypergraph.chromaticNumber_le_maxStarCard_add_one}
+\leanok
+A loop-free linear hypergraph satisfies $\chi(H) \le \Delta(H) + 1$, with
+$\Delta$ the maximum star cardinality.
+\end{corollary}
+
+\emph{Formalisation notes.} Derived in the book from the refined
+generalised Brooks theorem (Theorem 3.2). The formal proof is direct greedy
+colouring (at most one forbidden colour per hyperedge through the new
+vertex), which needs neither linearity nor loop-freeness; Theorem 3.2
+itself is stated separately in Chapter 3's statement layer.
+
+\begin{theorem}[Theorem 3.1 (Brooks)] \label{B3.1-thm}
+\lean{Bretto.colorable_maxDegree_of_connected_of_ne_top_of_not_isOddCycleGraph}
+A connected simple graph that is neither complete nor an odd cycle is
+colourable with $\Delta(\Gamma)$ colours.
+\end{theorem}
+
+\emph{Formalisation notes.} Quoted in the book without proof; statement
+only (Chapter 3 statement layer).
+
+\begin{theorem}[Theorem 3.2] \label{B3.2-thm}
+\lean{Bretto.MultiHypergraph.chromaticNumber_le_maxStarCard_of_isConnected_of_isLinear}
+A connected linear loop-free hypergraph has $\chi(H) \le \Delta(H)$ except
+when $\Delta(H) = 1$, when $\Delta(H) = 2$ and $H$ is an odd cycle graph, or
+when $H$ is the complete graph on $\Delta(H)+1$ vertices.
+\end{theorem}
+
+\emph{Formalisation notes.} Statement only. As printed (exceptions only
+for $\Delta = 2$ and $\Delta > 2$) the theorem is false at $\Delta = 1$
+(single pair edge: $\chi = 2 > \Delta = 1$; counterexample in
+\texttt{Chapter3/Examples.lean}, \texttt{docs/ERRATA.md} E11); the
+connected case of the book's componentwise statement is formalised here
+with the $\Delta = 1$ exception added. Brute-force audited on small
+hypergraphs.
+
+
+
+\begin{lemma}[Lemma 3.1] \label{B3.1-lemma}
+\lean{Bretto.MultiHypergraph.strongChromaticNumber_eq_chromaticNumber_twoSection}
+\leanok
+The strong chromatic number of a hypergraph equals the chromatic number
+of its $2$-section.
+\end{lemma}
+
+\begin{proposition}[\S3.2.2, strong implies equitable] \label{B3.2.2-strong-equitable}
+\lean{Bretto.MultiHypergraph.IsStrongKColoring.isEquitableKColoring}
+\leanok
+A strong $k$-colouring is an equitable $k$-colouring.
+\end{proposition}
+
+\begin{lemma}[Lemma 3.4, line graph form] \label{B3.4-lemma-a}
+\lean{Bretto.MultiHypergraph.chromaticIndex_eq_chromaticNumber_lineGraph}
+\leanok
+The chromatic index equals the chromatic number of the line graph.
+\end{lemma}
+
+\begin{lemma}[Lemma 3.4, dual $2$-section form] \label{B3.4-lemma-b}
+\lean{Bretto.MultiHypergraph.chromaticIndex_eq_chromaticNumber_twoSection_dual}
+\leanok
+The chromatic index also equals the chromatic number of the $2$-section
+of the dual.
+\end{lemma}
+
+\begin{theorem}[Theorem 3.3] \label{B3.3-thm}
+\lean{Bretto.MultiHypergraph.isBicolorable_of_forall_not_isSterboulCycle}
+A hypergraph with no Sterboul cycle is bicolorable.
+\end{theorem}
+
+\emph{Formalisation notes.} Audit: Sterboul cycles have length at least
+$3$. (With length $\ge 1$ any nonempty edge would yield a length-$1$
+Sterboul cycle, making the hypothesis vacuous-strong; regression example
+in \texttt{Chapter3/Examples.lean}.)
+
+\begin{theorem}[Theorem 3.4] \label{B3.4-thm}
+\lean{Bretto.MultiHypergraph.exists_vertexOrbitPartition_rank_sum_and_transitive}
+\leanok
+A hyperedge-transitive hypergraph without isolated vertex admits a
+partition of the vertex set into nonempty orbits whose trace hypergraphs
+(edges $e \cap V_t$) are uniform, without isolated vertices, both vertex-
+and hyperedge-transitive, and whose ranks sum to the rank of $H$.
+\end{theorem}
+
+\emph{Formalisation notes.} Proved via the orbits of $\operatorname{Aut}(H)$
+and the trace hypergraph (retaining singleton traces); see ERRATA E23 for
+the two gaps in the book's auxiliary-component proof. The trivial one-part
+corollary is kept as `B3.4-thm-one-part`.
+
+\begin{corollary}[Corollary 3.2] \label{B3.2-cor}
+\lean{Bretto.MultiHypergraph.isBicolorable_of_isEdgeTransitive_of_not_isVertexTransitive}
+\leanok
+A hyperedge-transitive hypergraph without isolated vertices that is not
+vertex-transitive is bicolorable.
+\end{corollary}
+
+\emph{Formalisation notes.} Proved directly: colour one automorphism orbit
+blue and the rest red; every hyperedge, an automorphic image of a fixed
+one, meets both parts (the book routes through Theorem 3.4's auxiliary
+orbit hypergraph).
+
+\begin{theorem}[Theorem 3.5] \label{B3.5-thm}
+\lean{Bretto.MultiHypergraph.isBicolorable_of_isSubtreeHypergraph}
+\leanok
+A subtree hypergraph is bicolorable.
+\end{theorem}
+
+\begin{theorem}[Theorem 3.6] \label{B3.6-thm}
+\lean{Bretto.MultiHypergraph.order_le_size_of_isCritical}
+\leanok
+A critical hypergraph has at least as many hyperedges as vertices.
+\end{theorem}
+
+\emph{Formalisation notes.} The book's incidence-matrix kernel argument,
+formalised over `$\mathbb{R}$' (see \texttt{docs/GAPS.md} \S17 for the
+criticality conventions).
+
+\begin{theorem}[Theorem 3.7] \label{B3.7-thm}
+\lean{Bretto.colorable_four_iff_isBicolorable_oddCycleHypergraph}
+\leanok
+A graph is $4$-colourable if and only if its minimal-odd-cycle hypergraph
+is bicolorable.
+\end{theorem}
+
+\emph{Formalisation notes.} ``Minimal odd cycle'' is minimality of the
+vertex set (\texttt{docs/GAPS.md} \S17). Proved via: an odd closed walk
+contains an odd cycle (split at a repeated vertex), a graph with no odd
+cycle is bipartite (parity colouring from component representatives), and
+parity flipping along an odd cycle for the forward direction.

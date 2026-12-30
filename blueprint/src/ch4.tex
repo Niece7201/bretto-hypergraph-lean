@@ -1,0 +1,379 @@
+\chapter{Interval, balanced, normal, acyclic, and planar hypergraphs}
+
+\begin{theorem}[Theorem 4.1(1)] \label{B4.1-thm1}
+\lean{Bretto.MultiHypergraph.IsIntervalHypergraph.hasKColoring_two}
+\leanok
+An interval hypergraph is $2$-colourable.
+\end{theorem}
+
+\begin{theorem}[Theorem 4.1(2)] \label{B4.1-thm2}
+\lean{Bretto.MultiHypergraph.IsIntervalHypergraph.half_le_stabilityNumber}
+\leanok
+The stability number of an interval hypergraph is at least half its order.
+\end{theorem}
+
+\begin{theorem}[Theorem 4.3] \label{B4.3-thm}
+\lean{Bretto.MultiHypergraph.IsIntervalHypergraph.isHelly}
+\leanok
+An interval hypergraph has the Helly property.
+\end{theorem}
+
+\begin{theorem}[Theorem 4.4] \label{B4.4-thm}
+\lean{Bretto.MultiHypergraph.IsIntervalHypergraph.hasKonigProperty}
+\leanok
+\uses{B2.8-prop}
+An interval hypergraph has the K\"onig property.
+\end{theorem}
+
+\emph{Formalisation notes.} The book's proof goes through subtree
+hypergraphs and Proposition 2.8: the enumeration path is a host tree,
+intervals being connected subgraphs of it.
+
+\section{Unimodularity and discrepancy}
+
+\begin{theorem}[Theorem 4.5] \label{B4.5-thm}
+\lean{Bretto.MultiHypergraph.isUnimodularHypergraph_iff_hereditaryDiscrepancy_le_one}
+A hypergraph is unimodular if and only if its hereditary discrepancy is
+at most $1$.
+\end{theorem}
+
+\emph{Formalisation notes.} The Ghouila-Houri characterisation is cited
+in the book without proof.
+
+\begin{theorem}[Theorem 4.5, (1)$\iff$(2)] \label{B4.5-thm-equiv2}
+\lean{Bretto.MultiHypergraph.isUnimodularHypergraph_iff_forall_induced_hasEquitableColoring_two}
+A hypergraph is unimodular if and only if every induced subhypergraph
+has an equitable $2$-colouring.
+\end{theorem}
+
+\emph{Formalisation notes.} The middle form of Theorem 4.5, stated
+alongside (1)$\iff$(3) above.
+
+\begin{proposition}[Proposition 4.1] \label{B4.1-prop}
+\lean{Bretto.MultiHypergraph.IsIntervalHypergraph.isUnimodularHypergraph}
+\uses{B4.5-thm}
+An interval hypergraph is unimodular.
+\end{proposition}
+
+\begin{theorem}[Theorem 4.7] \label{B4.7-thm}
+\lean{Bretto.MultiHypergraph.discrepancy_le}
+The discrepancy is at most $\sqrt{2n \ln(2m)}$, for order $n$ and size $m$.
+\end{theorem}
+
+\emph{Formalisation notes.} The proof uses the finite-sum Chernoff bound
+(Theorem 4.6) proved internally via $\cosh t \le \exp(t^2/2)$ and the union
+bound; no probabilistic library is imported.
+
+\section{Balanced hypergraphs}
+
+A hypergraph is balanced if every odd cycle of length at least $3$ has a
+cycle-edge containing at least three cycle vertices, and totally balanced
+if every cycle of length at least $3$ does.
+
+\begin{proposition}[Proposition 4.3] \label{B4.3-prop}
+\lean{Bretto.MultiHypergraph.isBalanced_iff_induced}
+A hypergraph is balanced if and only if every induced subhypergraph is
+balanced.
+\end{proposition}
+
+\emph{Formalisation notes.} The forward direction is proved in Lean
+(\texttt{IsBalanced.induced} in \texttt{Chapter4/Basic.lean}).
+
+\begin{proposition}[Proposition 4.3, totally balanced form] \label{B4.3-prop-totally}
+\lean{Bretto.MultiHypergraph.isTotallyBalanced_iff_induced}
+A hypergraph is totally balanced if and only if every induced
+subhypergraph is totally balanced.
+\end{proposition}
+
+\emph{Formalisation notes.} The totally balanced form of Proposition 4.3,
+stated alongside the balanced form above.
+
+\begin{proposition}[Proposition 4.4, balanced form] \label{B4.4-prop}
+\lean{Bretto.MultiHypergraph.isBalanced_iff_isBalanced_dual}
+A hypergraph is balanced if and only if its dual is balanced.
+\end{proposition}
+
+\begin{proposition}[Proposition 4.4, totally balanced form] \label{B4.4-prop-totally}
+\lean{Bretto.MultiHypergraph.isTotallyBalanced_iff_isTotallyBalanced_dual}
+A hypergraph is totally balanced if and only if its dual is.
+\end{proposition}
+
+\begin{proposition}[Proposition 4.5, Helly part] \label{B4.5-prop-helly}
+\lean{Bretto.MultiHypergraph.IsBalanced.isHelly}
+\leanok
+A balanced hypergraph on a nonempty vertex set has the Helly property.
+\end{proposition}
+
+\begin{proposition}[Proposition 4.5, conformal part] \label{B4.5-prop-conformal}
+\lean{Bretto.MultiHypergraph.IsBalanced.isConformal}
+\uses{B4.4-prop,B2.6-prop}
+A balanced hypergraph without isolated vertices is conformal.
+\end{proposition}
+
+\emph{Formalisation notes.} Audit correction: without the
+no-isolated-vertex hypothesis the statement is false (an edgeless
+one-vertex hypergraph is balanced but not conformal; and, under the
+book's standing assumptions, a single loop edge $\{0\}$ on $\{0,1\}$ is
+balanced but its maximal clique $\{1\}$ is not a hyperedge;
+counterexamples in \texttt{Chapter4/Examples.lean}).
+
+\begin{corollary}[Corollary 4.1] \label{B4.1-cor}
+\lean{Bretto.MultiHypergraph.IsBalanced.hasStrongHellyProperty}
+\leanok
+A balanced hypergraph on a nonempty vertex set has the strong Helly
+property.
+\end{corollary}
+
+\begin{theorem}[Theorem 4.8] \label{B4.8-thm}
+\lean{Bretto.MultiHypergraph.IsTotallyBalanced.isSubtreeHypergraph}
+\uses{B4.1-cor,B2.2-thm}
+Every totally balanced hypergraph with nonempty vertex set and no empty
+hyperedge is a subtree hypergraph.
+\end{theorem}
+
+\emph{Formalisation notes.} Correction: the book's ``(totally) balanced''
+cannot be read as plain balanced --- the $4$-cycle $C_4$ is balanced but
+not a subtree hypergraph; and the standing hypotheses are needed --- a
+single empty edge is totally balanced vacuously but not a subtree
+hypergraph. See \texttt{docs/ERRATA.md} E1.
+
+\begin{proposition}[Proposition 4.8] \label{B4.8-prop}
+\lean{Bretto.MultiHypergraph.isBalanced_iff_chromaticNumber_induced_le_two}
+A hypergraph is balanced if and only if every induced subhypergraph is
+$2$-colourable.
+\end{proposition}
+
+\emph{Formalisation notes.} The statement is Berge's theorem and is true,
+but the book's proof routes through Theorem 4.8 for plain balanced
+hypergraphs and is broken there (\texttt{docs/ERRATA.md} E1); a different
+proof is needed.
+
+\section{Normal hypergraphs and perfect graphs}
+
+\begin{remark}[Remark 4.2, chordal form] \label{B4.2-remark-chordal}
+\lean{Bretto.MultiHypergraph.IsGraph.isPerfectGraph_of_isChordal}
+\leanok
+A chordal graph is perfect.
+\end{remark}
+
+\emph{Formalisation notes.} Proved by induction on vertices via a simplicial
+vertex (Dirac's theorem, adapted from PaperLib's chordal-graph development
+on Mathlib `SimpleGraph` --- see \texttt{docs/GAPS.md} \S19), transferred
+from Bretto chordality through the associated simple graph, with the
+perfection induction itself carried out on the Bretto carrier.
+
+\begin{remark}[Remark 4.2, bipartite form] \label{B4.2-remark-bipartite}
+\lean{Bretto.MultiHypergraph.IsGraph.isPerfectGraph_of_isBipartite}
+\leanok
+A bipartite graph is perfect.
+\end{remark}
+
+\emph{Formalisation notes.} Direct proof on the Bretto carrier: a bipartite
+graph and all its induced subgraphs have $\omega \le 2$ and $\chi \le 2$,
+with equality in each case (or $\chi = \omega = 1$ edgeless, $0$ empty);
+no K\H{o}nig--Egerv\'ary bridge is needed.
+
+\emph{Formalisation notes.} Both remarks are cited in the book without
+proof. They depend on the convention $\chi = 0$ on the empty induced
+subgraph (\texttt{docs/GAPS.md} \S17); the chordal form additionally
+depends on chordality requiring distinct chord endpoints --- with the
+vacuous reading, $C_5$ (a graph with $\omega \le 2$ and no $2$-colouring)
+refuted it.
+
+\begin{theorem}[Theorem 4.9, Perfect Graph Theorem] \label{B4.9-thm}
+\lean{Bretto.MultiHypergraph.isPerfectGraph_iff_isPerfectGraph_complementGraph}
+A graph is perfect if and only if its complement is perfect.
+\end{theorem}
+
+\emph{Formalisation notes.} Lov\'asz's theorem, cited in the book. Audit
+correction: the graph hypothesis is required --- a single triple edge has
+$\chi = 2 \ne 1 = \omega$ while its complement $K_3$ is perfect
+(counterexample in \texttt{Chapter4/Examples.lean}).
+
+\begin{theorem}[Perfectness, $\theta = \alpha$ form] \label{B4.9-thm-theta}
+\lean{Bretto.MultiHypergraph.isPerfectGraph_iff_forall_induced_cliqueCoverNumber_eq_stabilityNumber}
+\leanok
+For a graph $\Gamma$: $\Gamma$ is perfect if and only if every induced
+subgraph $\Gamma'$ satisfies $\theta(\Gamma') = \alpha(\Gamma')$, where
+$\theta$ is the minimum number of cliques partitioning the vertex set and
+$\alpha$ the stability number.
+\end{theorem}
+
+\emph{Formalisation notes.} $\theta$ is defined as the minimum $k$ over maps
+to \texttt{Fin k} whose fibres are cliques (the book's partition into $k$
+disjoint cliques, p.~68). Proved through the Perfect Graph Theorem and the
+identities $\theta = \chi(\overline{\Gamma})$,
+$\alpha = \omega(\overline{\Gamma})$.
+
+\begin{theorem}[Theorem 4.10] \label{B4.10-thm}
+\lean{Bretto.MultiHypergraph.IsNormalHypergraph.isBicolorable}
+Any normal hypergraph is bicolorable.
+\end{theorem}
+
+\begin{theorem}[Theorem 4.11] \label{B4.11-thm}
+\lean{Bretto.MultiHypergraph.isNormalHypergraph_iff_forall_partial_hasKonigProperty}
+A hypergraph is normal if and only if every partial hypergraph has the
+K\"onig property.
+\end{theorem}
+
+\begin{proposition}[Proposition 4.9] \label{B4.9-prop}
+\lean{Bretto.MultiHypergraph.isNormalHypergraph_iff_isHelly_and_isPerfectGraph_lineGraph}
+A hypergraph on a nonempty vertex set with all hyperedges nonempty is
+normal if and only if it has the Helly property and its line graph is
+perfect.
+\end{proposition}
+
+\emph{Formalisation notes.} The Helly direction is proved in Lean
+(\texttt{IsNormalHypergraph.isHelly}); the vertex-nonemptiness and
+nonempty-edge hypotheses were added by audit (the empty-vertex edgeless
+hypergraph is normal but not Helly; edges $\emptyset, \{0,1\}$ are Helly
+with perfect line graph but not normal --- counterexamples in
+\texttt{Chapter4/Examples.lean}).
+
+\begin{proposition}[Proposition 4.9, Helly direction] \label{B4.9-prop-helly}
+\lean{Bretto.MultiHypergraph.IsNormalHypergraph.isHelly}
+\leanok
+A normal hypergraph on a nonempty vertex set has the Helly property.
+\end{proposition}
+
+\begin{corollary}[Corollary 4.2] \label{B4.2-cor}
+\lean{Bretto.MultiHypergraph.IsSubtreeHypergraph.isNormalHypergraph}
+Every subtree hypergraph is normal.
+\end{corollary}
+
+\section{Arboreal hypergraphs, acyclicity, and decompositions}
+
+\begin{theorem}[Theorem 4.12, (a)$\iff$(b)] \label{B4.12-thm-ab}
+\lean{Bretto.MultiHypergraph.isAlphaAcyclic_iff_isDualSubtreeHypergraph}
+Under the section's standing assumptions (simple, connected, no isolated
+vertex, no empty hyperedge, nonempty vertex set), $\alpha$-acyclicity is
+equivalent to being a dual subtree hypergraph.
+\end{theorem}
+
+\emph{Formalisation notes.} The nonempty-vertex hypothesis is an audit
+addition: on the empty vertex set $\alpha$-acyclicity holds vacuously
+while the dual admits no tree.
+
+\begin{theorem}[Theorem 4.12, (a)$\iff$(d), corrected (BFM-Y)] \label{B4.12-thm-ad}
+\lean{Bretto.MultiHypergraph.isAlphaAcyclic_iff_isConformal_and_isChordal_twoSection}
+Under the same standing assumptions, $\alpha$-acyclicity is equivalent to
+being conformal with a chordal 2-section.
+\end{theorem}
+
+\emph{Formalisation notes.} Correction: as printed, (d) quantifies only
+over cycles of length $> 3$ and does not characterise $\alpha$-acyclicity
+--- $K_3$ is chordal in the printed sense but not $\alpha$-acyclic. The
+earlier $\ge 3$-cycle fix (\texttt{IsChordalHypergraphGeThree}) is also
+false (\texttt{alphaAcyclic3Cycle} in \texttt{Chapter4/Examples.lean}).
+See \texttt{docs/ERRATA.md} E10.
+
+\begin{theorem}[Theorem 4.12, (a)$\iff$(e)] \label{B4.12-thm-ae}
+\lean{Bretto.MultiHypergraph.isAlphaAcyclic_iff_grahamReducible}
+Under the same standing assumptions, $\alpha$-acyclicity is equivalent to
+Graham reducibility.
+\end{theorem}
+
+\begin{theorem}[Theorem 4.13, (a)$\iff$(b)] \label{B4.13-thm-ab}
+\lean{Bretto.MultiHypergraph.isBetaAcyclic_iff_isTotallyBalanced}
+For a simple hypergraph, $\beta$-acyclicity is equivalent to total
+balancedness.
+\end{theorem}
+
+\emph{Formalisation notes.} Audit: this equivalence is near-definitional
+--- in a $\beta$-cycle every cycle-edge meets the cycle vertices in
+exactly its two endpoints, and conversely.
+
+\begin{theorem}[Theorem 4.13, (a)$\iff$(c)] \label{B4.13-thm-ac}
+\lean{Bretto.MultiHypergraph.isBetaAcyclic_iff_forall_subhypergraph_isAlphaAcyclic}
+For a simple hypergraph, $\beta$-acyclicity is equivalent to every
+subhypergraph being $\alpha$-acyclic.
+\end{theorem}
+
+\emph{Formalisation notes.} ``Subhypergraph'' is Bretto's contained-edge
+notion. Audit correction: with the induced-trace reading the statement is
+false (edges $\{0,1,3\}$, $\{0,1,2\}$ induce a non-simple, hence
+non-$\alpha$-acyclic, subhypergraph on $\{0,1,2\}$; counterexample in
+\texttt{Chapter4/Examples.lean}). Caveat: the Lean statement quantifies
+over the maximal contained-edge subhypergraph on each vertex subset,
+whereas the book allows any subfamily of contained edges; the two
+readings coincide on all brute-forced small instances, and their
+equivalence would follow from $\alpha$-acyclicity being hereditary under
+edge deletion, which is currently unstated.
+
+\begin{proposition}[Proposition 4.10] \label{B4.10-prop}
+\lean{Bretto.MultiHypergraph.isArboreal_iff_isHelly_and_isChordal_lineGraph}
+A hypergraph is arboreal if and only if it has the Helly property and its
+line graph is chordal.
+\end{proposition}
+
+\emph{Formalisation notes.} Audit: no extra hypothesis is needed ---
+adding an empty edge or isolated vertex preserves both sides. This
+depends on chordality requiring distinct chord endpoints; with the
+vacuous reading, $C_4$ (Helly, not arboreal) refuted the statement.
+
+\begin{proposition}[Co-arboreal characterisation] \label{B4.5-coarboreal}
+\lean{Bretto.MultiHypergraph.isCoArboreal_iff_isConformal_and_forall_cycle}
+A hypergraph with all hyperedges nonempty and no isolated vertex is
+co-arboreal if and only if it is conformal and every cycle of length at
+least $3$ has three vertices in a common hyperedge.
+\end{proposition}
+
+\emph{Formalisation notes.} The nonempty-edge and no-isolated-vertex
+hypotheses were added by audit: a single empty edge is co-arboreal but
+not conformal, and the single edge $\{0,1\}$ on $\{0,1,2\}$ is
+co-arboreal with nonempty edges but not conformal (the maximal clique
+$\{2\}$ is not a hyperedge) --- counterexamples in
+\texttt{Chapter4/Examples.lean}.
+
+\begin{proposition}[Proposition 4.11] \label{B4.11-prop}
+\lean{Bretto.MultiHypergraph.isAlphaAcyclic_iff_exists_hypertreeDecomposition_singleton}
+Under the standing assumptions of Theorem 4.12 plus a nonempty vertex
+set, $\alpha$-acyclicity is equivalent to having a hypertree decomposition
+whose bags are single hyperedges.
+\end{proposition}
+
+\begin{corollary}[Corollary 4.3] \label{B4.3-cor}
+\lean{Bretto.MultiHypergraph.isAlphaAcyclic_iff_hypertreeWidth_le_one}
+Under the standing assumptions of Theorem 4.12, $\alpha$-acyclicity is
+equivalent to hypertree width at most $1$.
+\end{corollary}
+
+\section{Planar hypergraphs}
+
+Planarity is defined by the curve-embedding property (iii) of
+Theorem 4.14. Faces are treated in the combinatorial (rotation-system)
+scope agreed with the author (\texttt{docs/GAPS.md} \S21).
+
+\begin{proposition}[Proposition 4.12] \label{B4.12-prop}
+\lean{Bretto.MultiHypergraph.isPlanarHypergraph_iff_isPlanarHypergraph_dual}
+A simple hypergraph is planar if and only if its dual is planar.
+\end{proposition}
+
+\begin{proposition}[Proposition 4.13, first display] \label{B4.13-prop}
+\lean{Bretto.MultiHypergraph.Hypermap.plane_euler}
+\leanok
+For a hypergraph embedded in the plane with $f$ faces,
+$n - \sum_i (|e_i| - 1) + f = 1 + c$, where $c$ is the number of
+components (the book prints $= 2$, valid only when connected).
+\end{proposition}
+
+\emph{Formalisation notes.} Fidelity \texttt{corrected} (E14): the printed
+form omits connectedness; the general form is $1 + c$. Faces are the orbits
+of the face permutation of a rotation system (\texttt{Hypermap}), with
+\texttt{IsSphereEmbedding} recording $\chi = 2c$; the general statement takes
+the component-covering count $c \le f$ explicitly. Extracting the rotation
+system from the curve embedding is not formalised.
+
+\begin{proposition}[Proposition 4.13, second display] \label{B4.13-prop-star}
+\lean{Bretto.MultiHypergraph.Hypermap.plane_euler_star}
+\leanok
+Equivalently, in terms of star cardinalities,
+$m - \sum_j (|H(x_j)| - 1) + f = 1 + c$.
+\end{proposition}
+
+\begin{proposition}[Proposition 4.13, connected case] \label{B4.13-prop-connected}
+\lean{Bretto.MultiHypergraph.Hypermap.plane_euler_connected}
+\leanok
+For a connected hypergraph with a nonempty vertex set and a nonempty
+incidence set, the book's printed form $n - \sum_i (|e_i| - 1) + f = 2$ holds.
+\end{proposition}

@@ -1,0 +1,163 @@
+\chapter{Graphs, intersecting families, and transversals}
+
+\begin{lemma}[Lemma 2.1] \label{B2.1-lemma}
+\lean{Bretto.MultiHypergraph.isConnected_lineGraph_iff}
+\leanok
+For a hypergraph with no empty hyperedge and no isolated vertex, the
+hypergraph is connected if and only if its line graph is connected.
+\end{lemma}
+
+\emph{Formalisation notes.} Both side conditions are necessary and are
+hypotheses of the Lean statement (\texttt{docs/GAPS.md} \S13).
+
+\begin{proposition}[Proposition 2.1] \label{B2.1-prop}
+\lean{Bretto.MultiHypergraph.graphLinePreimage_isLinear}
+\leanok
+Every graph is the line graph of a linear hypergraph (stated at the
+adjacency level for the explicit construction).
+\end{proposition}
+
+\emph{Formalisation notes.} The construction adds one private dummy point
+to each star, which keeps the family simple for isolated vertices and for
+the one-edge graph (where the book's stars collide); no nontriviality
+hypothesis is then needed.
+
+\begin{proposition}[Proposition 2.2, star form] \label{B2.2-prop}
+\lean{Bretto.MultiHypergraph.sum_star_card_eq_sum_edge_card}
+\leanok
+The sum over vertices of the star cardinalities equals the sum over
+hyperedges of the edge cardinalities.
+\end{proposition}
+
+\emph{Formalisation notes.} As printed in the book the identity uses the
+loop-exception degree, under which it is false for a single loop;
+the star-cardinality form proved here is the one the book's incidence-graph
+argument establishes. See \texttt{docs/ERRATA.md} E2.
+
+\begin{lemma}[Lemma 2.2 ($\nu \le \tau$)] \label{B2.2-lemma-nu-tau}
+\lean{Bretto.MultiHypergraph.matchingNumber_le_transversalNumber}
+\leanok
+The matching number is at most the transversal number.
+\end{lemma}
+
+\begin{lemma}[Lemma 2.2 ($\rho = \tau(H^*)$)] \label{B2.2-lemma-rho}
+\lean{Bretto.MultiHypergraph.coveringNumber_eq_transversalNumber_dual}
+\leanok
+The hyperedge covering number of a hypergraph equals the transversal
+number of its dual.
+\end{lemma}
+
+\begin{lemma}[Lemma 2.2 ($\alpha' = \nu(H^*)$)] \label{B2.2-lemma-alpha}
+\lean{Bretto.MultiHypergraph.strongStabilityNumber_eq_matchingNumber_dual}
+\leanok
+The strong stability number equals the matching number of the dual.
+\end{lemma}
+
+\begin{theorem}[Theorem 2.1] \label{B2.1-thm}
+\lean{Bretto.MultiHypergraph.hasStrongHellyProperty_iff_triple}
+\leanok
+A hypergraph has the strong Helly property iff every triple of hyperedges
+$e_{xy}, e_{xz}, e_{yz}$ with the displayed incidences has a common point
+among $\{x, y, z\}$.
+\end{theorem}
+
+\begin{corollary}[Corollary 2.1, Gilmore] \label{B2.1-cor}
+\lean{Bretto.MultiHypergraph.isHelly_iff_gilmore}
+\leanok
+A hypergraph on a nonempty vertex set has the Helly property iff for every
+triple of vertices the family of hyperedges containing at least two of
+them has nonempty common intersection.
+\end{corollary}
+
+\emph{Formalisation notes.} The nonempty-vertex hypothesis in Gilmore's
+form is explicit: without it the condition is vacuous for the empty
+hypergraph while Helly fails (counterexample in
+\texttt{Chapter2/Examples.lean}).
+
+\begin{proposition}[Proposition 2.4] \label{B2.4-prop}
+\lean{Bretto.MultiHypergraph.IsSubtreeHypergraph.isHelly}
+\leanok
+A subtree hypergraph on a nonempty vertex set has the Helly property.
+\end{proposition}
+
+\emph{Formalisation notes.} Proved by induction on the family, using the
+median of three tree paths (the book's argument via Corollary 2.1, packaged
+directly). The nonempty-vertex hypothesis is load-bearing for the empty
+family.
+
+\begin{proposition}[Proposition 2.5] \label{B2.5-prop}
+\lean{Bretto.MultiHypergraph.IsSubtreeHypergraph.isChordal_lineGraph}
+\leanok
+The line graph of a subtree hypergraph is chordal.
+\end{proposition}
+
+\emph{Formalisation notes.} Proved via the subtree-cycle lemma
+(a chordless cycle in $L(H)$ would be a cycle of subtrees of the host
+tree, impossible by a leaf-erasure minimal-counterexample argument).
+
+\begin{theorem}[Theorem 2.2] \label{B2.2-thm}
+\lean{Bretto.MultiHypergraph.isSubtreeHypergraph_iff_isHelly_and_isChordal_lineGraph}
+\leanok
+A hypergraph with all hyperedges nonempty is a subtree hypergraph if and
+only if it has the Helly property and its line graph is chordal.
+\end{theorem}
+
+\emph{Formalisation notes.} The nonempty-edge hypothesis is Bretto's
+standing assumption, made explicit: a single empty edge is Helly with
+vacuously chordal line graph but is not a subtree hypergraph
+(counterexample \texttt{emptyEdgeHypergraph} in
+\texttt{Chapter4/Examples.lean}). Chordality here requires distinct
+vertices for the chord endpoints; with the previous vacuous reading the
+$4$-cycle $C_4$ (Helly, line graph $C_4$, not a subtree hypergraph)
+refuted the statement. Proved by induction on $|V|+|E|$: forward from
+Propositions 2.4--2.5; reverse via a simplicial edge of the chordal line
+graph (Dirac), its Helly hub vertex, and dominated-vertex deletion
+(reattaching the dominated vertex as a leaf).
+
+\begin{proposition}[Proposition 2.6] \label{B2.6-prop}
+\lean{Bretto.MultiHypergraph.isConformal_iff_isHelly_dual}
+\leanok
+Under the stated side conditions (nonempty index type, no isolated vertex),
+a hypergraph is conformal if and only if its dual has the Helly property.
+\end{proposition}
+
+\emph{Formalisation notes.} The side conditions are needed for the empty
+family and for singleton maximal cliques at isolated vertices
+(\texttt{docs/GAPS.md} \S13).
+
+\begin{proposition}[Proposition 2.7] \label{B2.7-iso}
+\lean{Bretto.MultiHypergraph.lineGraphIsoDualTwoSection}
+\leanok
+The line graph of a hypergraph is isomorphic to the $2$-section of its dual.
+\end{proposition}
+
+\begin{corollary}[Corollary 2.2] \label{B2.2-cor}
+\lean{Bretto.MultiHypergraph.isDualSubtreeHypergraph_iff_isConformal_and_isChordal_twoSection}
+\leanok
+Under the standing assumptions made explicit (nonempty index type and
+vertex set, no isolated vertex), a hypergraph is a dual subtree
+hypergraph if and only if it is conformal and its $2$-section is chordal.
+\end{corollary}
+
+\emph{Formalisation notes.} Via Theorem 2.2 applied to the dual,
+Proposition 2.6 (conformal $\\iff$ dual Helly) and Proposition 2.7
+($L(H^*)\\cong[H^{**}]_2$), with chordality transferred to $[H]_2$ along
+the subtype embedding of the vertex set.
+
+\begin{proposition}[Proposition 2.8] \label{B2.8-prop}
+\lean{Bretto.MultiHypergraph.IsSubtreeHypergraph.hasKonigProperty}
+\leanok
+A subtree hypergraph has the K\"onig property: its matching number equals
+its transversal number.
+\end{proposition}
+
+\emph{Formalisation notes.} Leaf induction on the host tree (the book's
+argument), with the singleton-edge case split at the leaf. The
+incidence-graph K\H{o}nig bridge does not apply ($\nu$ is not an incidence
+matching number; see \texttt{docs/GAPS.md} \S16).
+
+\begin{theorem}[Theorem 2.3] \label{B2.3-thm}
+\lean{Bretto.MultiHypergraph.IsLinearSpace.order_le_size}
+\leanok
+A nontrivial linear space has at least as many hyperedges as vertices.
+\end{theorem}

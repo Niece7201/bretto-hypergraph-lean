@@ -1,0 +1,128 @@
+\chapter{Foundations: representation and basic notions}
+
+A hypergraph is formalised as a finite indexed family of finite subsets of
+an explicit finite vertex set: multiplicities and empty index families are
+representable, and Bretto's standing assumptions (nonempty vertices,
+nonempty edge family, no empty hyperedge) are predicates rather than
+structure fields. The colouring-friendly conventions (rank and co-rank as
+optional values, loop degree) are recorded in \texttt{docs/GAPS.md}.
+
+\begin{definition}[Indexed hypergraph] \label{B1.1-def}
+\lean{Bretto.MultiHypergraph}
+\leanok
+A finite indexed hypergraph consists of a vertex finset $V$, a finite index
+type $\iota$, and an edge map assigning to each index a subset of $V$.
+\end{definition}
+
+\begin{definition}[Dual hypergraph] \label{B1.2-def-dual}
+\lean{Bretto.MultiHypergraph.dual}
+\leanok
+The dual hypergraph has the edge indices as vertices, with one hyperedge
+per vertex consisting of the indices of the hyperedges containing it.
+\end{definition}
+
+\begin{definition}[Induced subhypergraph] \label{B1.1-def-induced}
+\lean{Bretto.MultiHypergraph.induced}
+\leanok
+The induced subhypergraph on a vertex subset keeps the traces of the
+hyperedges on that subset, retaining indices whose trace is a loop or has
+cardinality at least two.
+\end{definition}
+
+\emph{Formalisation notes.} Entries here cover the core representation;
+the tagged results of \S1.3.1--1.3.2.2 follow below. Dirhypergraphs
+(Chapter 6) use a separate representation (see the Chapter 6 section).
+
+\begin{theorem}[Walk to path extraction, \S1.2] \label{B1.2-walk-path}
+\lean{Bretto.MultiHypergraph.exists_pathData_of_walkIn}
+\leanok
+Every walk of length $n$ can be shortened to a path of length at most $n$.
+\end{theorem}
+
+\begin{theorem}[Shortest walk is a path, \S1.2] \label{B1.2-walk-path-min}
+\lean{Bretto.MultiHypergraph.exists_pathData_of_walkIn_min}
+\leanok
+A walk with no shorter walk between its endpoints is already repeat-free: it
+is a path of the same length.
+\end{theorem}
+
+\begin{theorem}[Walk--path bridge, \S1.2] \label{B1.2-walk-path-iff}
+\lean{Bretto.MultiHypergraph.exists_pathData_iff_exists_walkIn}
+\leanok
+A path between two vertices exists if and only if a walk does.
+\end{theorem}
+
+\emph{Formalisation notes.} Walks are the inductive connector sequences of
+the project's core, while paths carry Bretto's distinctness conditions;
+extraction goes through a classically chosen type-valued copy of the walk,
+since \texttt{WalkIn} is a proposition and cannot be eliminated into data.
+
+\begin{theorem}[Theorem 1.1] \label{B1.1-thm}
+\lean{Bretto.MultiHypergraph.similarityMatrix_posSemidef}
+\leanok
+The similarity matrix is positive semidefinite.
+\end{theorem}
+
+\emph{Formalisation notes.} Fidelity \texttt{corrected}: the book's proof
+applies Schur's theorem to non-symmetric matrices (invalid), and strict
+positive-definiteness is false for duplicate or empty values of $f$
+(counterexample in \texttt{Chapter1/Examples.lean}). Proved by the integral
+representation of the Jaccard kernel with per-element PSD factors and
+Mathlib's Schur theorem.
+
+\begin{theorem}[Theorem 1.1, strict form] \label{B1.1-thm-pd}
+\lean{Bretto.MultiHypergraph.similarityMatrix_posDef}
+\leanok
+For injective $f$ with nonempty values, the similarity matrix is positive
+definite.
+\end{theorem}
+
+\emph{Formalisation notes.} Fidelity \texttt{strengthenedHyp}: the strict form
+needs injectivity and nonempty values (without them it is false, see
+\texttt{B1.1-thm}); the PSD statement follows as
+\texttt{similarityMatrix\_posSemidef\_of\_injective}. Proved from the same
+integral representation by a minimal-edge row argument.
+
+\begin{corollary}[Corollary 1.1] \label{B1.1-cor}
+\lean{Bretto.MultiHypergraph.edgeSimilarity_isKernel}
+\leanok
+The similarity $s$ is a kernel.
+\end{corollary}
+
+\begin{proposition}[Proposition 1.2] \label{B1.2-prop}
+\lean{Bretto.MultiHypergraph.IsKernel.tensor}
+\leanok
+The tensor product of kernels is a kernel (stated for general kernels;
+the book's $s \otimes s'$ is the special case).
+\end{proposition}
+
+\begin{proposition}[Proposition 1.3] \label{B1.3-prop}
+\lean{Bretto.MultiHypergraph.similarityMetric_isMetric}
+\leanok
+$1 - s$ is a metric (for injective $f$ with nonempty values).
+\end{proposition}
+
+\emph{Formalisation notes.} The statement is true; the book's proof does
+not justify the triangle step. Proved by the seven-region Venn expansion:
+after clearing denominators the inequality is a polynomial with nonnegative
+coefficients. The nonempty-value hypothesis is explicit because the Lean
+value at $(\emptyset,\emptyset)$ is $0/0 = 0$ (counterexample in
+\texttt{Chapter1/Examples.lean}).
+
+\begin{theorem}[\S1.3.1 spectral bounds] \label{B1.3.1-spectral}
+\lean{Bretto.MultiHypergraph.normalizedLaplacian_eigenvalues_bounds}
+\leanok
+For the normalized Laplacian $\mathcal{L}(H)$ with positive total weighted
+degree, $0 \le \lambda_i \le 1$ for all $i$ and $\sum_i \lambda_i = 1$.
+\end{theorem}
+
+\emph{Formalisation notes.} The positive-total-degree hypothesis is
+explicit: at total degree $0$ the scalar is $0^{-1} = 0$ in Lean and the
+eigenvalue sum is $0$.
+
+\begin{remark}[P.~8 submatrix remark] \label{B1.8-remark}
+\lean{Bretto.MultiHypergraph.incidenceMatrix_submatrix}
+\leanok
+Incidence matrices of induced, sub- and partial hypergraphs are submatrices
+of the ambient incidence matrix (for compatible subtype enumerations).
+\end{remark}

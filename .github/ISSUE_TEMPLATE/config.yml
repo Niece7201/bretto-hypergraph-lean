@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Open mathematical gap (§4.6 topological faces)
+    url: https://github.com/Niece7201/bretto-hypergraph-lean/blob/main/docs/GAPS.md
+    about: Read docs/GAPS.md §21 before filing a §4.6 faces work unit.
+  - name: Known book errata (E1–E24)
+    url: https://github.com/Niece7201/bretto-hypergraph-lean/blob/main/docs/ERRATA.md
+    about: Check whether a book error is already recorded before filing a new erratum.

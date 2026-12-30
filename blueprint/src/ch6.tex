@@ -1,0 +1,180 @@
+\chapter{Dirhypergraphs}
+
+Dirhypergraphs are formalised with a separate representation: each
+hyperarc is an indexed pair of finite sets (tail and head) over a common
+index type, mirroring the book's limb pairs with the hyperarc number
+stored in the limb (p. 95). Standing assumptions (nonempty disjoint
+limbs; simple without isolated vertex) are predicates, not structure
+fields. Conventions and audit findings are in
+\texttt{docs/GAPS.md} \S23; errors in the book exposed here are
+\texttt{docs/ERRATA.md} E8--E9.
+
+\begin{definition}[Directed hypergraph] \label{B6.1-def}
+\lean{Bretto.DirHypergraph}
+\leanok
+A directed hypergraph is a finite vertex finset with an indexed family
+of hyperarcs, each with a tail and a head contained in the vertex set.
+\end{definition}
+
+\begin{definition}[Simple dirhypergraph] \label{B6.1-def-simple}
+\lean{Bretto.DirHypergraph.IsSimple}
+\leanok
+Simplicity: the underlying hyperarc sets form an antichain, and distinct
+hyperarcs do not simultaneously meet in both limbs.
+
+\emph{Formalisation notes.} As printed, the quantification also allows
+the two hyperarcs to coincide, under which no dirhypergraph with both
+limbs nonempty is simple; the distinct-index reading is used
+(\texttt{docs/GAPS.md} \S23).
+\end{definition}
+
+\begin{proposition}[Proposition 6.1] \label{B6.1-prop}
+\lean{Bretto.DirHypergraph.twoKUniform_degree_sums}
+\leanok
+In a $2k$-uniform dirhypergraph with $m$ hyperarcs, the positive degrees
+sum to $km$, the negative degrees sum to $km$, and the degrees sum to
+$2km$.
+\end{proposition}
+
+\begin{proposition}[Proposition 6.2, corrected] \label{B6.2-prop}
+\lean{Bretto.DirHypergraph.lineDigraph_isomorphic_twoSection_dualDir_reverse}
+\leanok
+The line digraph of a dirhypergraph is isomorphic to the $2$-section of
+the reversed dual.
+\end{proposition}
+
+\emph{Formalisation notes.} With the dual as defined on p. 98 the
+printed statement is false (the printed proof swaps the positive and
+negative stars); a two-arc path is a counterexample, recorded in
+\texttt{docs/ERRATA.md} E8.
+
+\section{Connectivity, Eulerianity, and hypercycles}
+
+\begin{lemma}[Lemma 6.1, connected part, true direction] \label{B6.1-lemma-conn}
+\lean{Bretto.DirHypergraph.isConnected_of_lineDigraph_isConnected}
+\leanok
+If the line digraph of a dirhypergraph with no isolated vertices is
+connected, then the dirhypergraph is connected.
+\end{lemma}
+
+\emph{Formalisation notes.} The converse is false even for simple
+dirhypergraphs: a two-edge ``V'' shape is connected while its line
+digraph has no arcs (\texttt{vShapeDir} in
+\texttt{Chapter6/Examples.lean}, \texttt{docs/ERRATA.md} E18).
+
+\begin{lemma}[Lemma 6.1, strong part, true direction] \label{B6.1-lemma-strong}
+\lean{Bretto.DirHypergraph.lineDigraph_isStronglyConnected_of_isStronglyConnected}
+\leanok
+If a dirhypergraph with nonempty limbs is strongly connected, then its
+line digraph is strongly connected.
+\end{lemma}
+
+\emph{Formalisation notes.} The converse is false even for simple
+dirhypergraphs with nonempty disjoint limbs and no isolated vertices
+(\texttt{sinkTailDir} in \texttt{Chapter6/Examples.lean},
+\texttt{docs/ERRATA.md} E18), and the connected form also needs
+simplicity (two parallel arcs refute it without).
+
+\begin{proposition}[Proposition 6.3] \label{B6.3-prop}
+\lean{Bretto.DirHypergraph.exists_linear_lineDigraph_isomorphic}
+Every nontrivial simple digraph without symmetric arcs is the line
+digraph of a linear dirhypergraph.
+\end{proposition}
+
+\begin{theorem}[Theorem 6.1] \label{B6.1-thm}
+\lean{Bretto.DirHypergraph.isEulerian_iff_posDeg_eq_negDeg}
+A connected digraph is Eulerian if and only if positive and negative
+degrees agree at every vertex.
+\end{theorem}
+
+\begin{lemma}[Lemma 6.2] \label{B6.2-lemma}
+\lean{Bretto.DirHypergraph.isEulerian_iff_lineDigraph_isHamiltonian}
+\uses{B6.3-prop}
+A dirhypergraph with nonempty limbs is Eulerian if and only if its line
+digraph is Hamiltonian (with cycle length $\ge 1$).
+\end{lemma}
+
+\emph{Formalisation notes.} Theorem 6.2 (NP-completeness of Eulerianity,
+p. 104) is not formalised: complexity theory is out of scope, as with
+Proposition 5.1's complexity claim.
+
+\begin{proposition}[Proposition 6.4, corrected] \label{B6.4-prop}
+\lean{Bretto.DirHypergraph.lineDigraph_isEulerian_of_linear}
+\uses{B6.1-thm}
+For a linear dirhypergraph whose line digraph is connected, if every
+hyperarc satisfies $\sum_{x\in e^+} d^-(x) = \sum_{x\in e^-} d^+(x)$, then
+$L(\vec{H})$ is Eulerian.
+\end{proposition}
+
+\emph{Formalisation notes.} Connectedness of $L(\vec{H})$ is required
+(\texttt{docs/ERRATA.md} E16): the disjoint union of two directed $3$-cycles
+is linear and balanced but has disconnected $L(\vec{H})$.
+
+\begin{lemma}[Lemma 6.3] \label{B6.3-lemma}
+\lean{Bretto.DirHypergraph.exists_negDeg_eq_zero_and_posDeg_eq_zero}
+A digraph without circuit has a vertex of negative degree $0$ and a
+vertex of positive degree $0$.
+\end{lemma}
+
+\begin{proposition}[Proposition 6.5] \label{B6.5-prop}
+\lean{Bretto.DirHypergraph.hasNoHypercycle_iff_lineDigraph}
+\uses{B6.3-lemma}
+A dirhypergraph is without hypercycle if and only if its line digraph
+is without circuit.
+\end{proposition}
+
+\begin{remark}[Corollary 6.1 is false in both directions] \label{B6.1-cor}
+\uses{B6.5-prop}
+The printed statement (``without hypercycle $\Rightarrow$ has a
+hypersource and a hypersink'') is false in both directions even for
+simple dirhypergraphs with nonempty disjoint limbs and no isolated
+vertices. Counterexamples: \texttt{cycleBridgeDir} refutes the
+converse, and \texttt{overlappingTailDir} refutes the forward
+direction (both in \texttt{Chapter6/Examples.lean};
+\texttt{docs/ERRATA.md} E9). No direction is stated as a theorem.
+\end{remark}
+
+\section{Isomorphism and algebraic representations}
+
+\begin{definition}[Dirhypergraph isomorphism] \label{B6.4.1-iso}
+\lean{Bretto.DirHypergraph.DirIso}
+\leanok
+Bijections on vertices and hyperarc indices intertwining tails and
+heads.
+\end{definition}
+
+\begin{definition}[Algebraic representation] \label{B6.4.2-rep}
+\lean{Bretto.DirHypergraph.AlgebraicRepresentation}
+\leanok
+Over a field $k$: for each hyperarc, two $k$-vector spaces with
+distinguished finite linearly independent sets of the limb
+cardinalities, and a linear map between them.
+\end{definition}
+
+\emph{Formalisation notes.} The book's "possibly partial" maps
+(Remark 6.2) are formalised as genuine linear maps, and the indexing of
+the distinguished sets by limb elements is recorded by cardinality only
+(\texttt{docs/GAPS.md} \S23).
+
+\begin{definition}[Representation isomorphism] \label{B6.4.3-rep-iso}
+\lean{Bretto.DirHypergraph.AlgebraicRepresentationIso}
+\leanok
+An index bijection with bijective linear maps carrying the
+distinguished sets to each other and commuting with the representation
+maps.
+\end{definition}
+
+\begin{theorem}[Theorem 6.3] \label{B6.4.3-thm}
+\lean{Bretto.DirHypergraph.exists_isomorphic_representations}
+\uses{B6.4.1-iso, B6.4.2-rep, B6.4.3-rep-iso}
+Isomorphic $2k$-uniform dirhypergraphs with algebraic representations
+admit isomorphic representations.
+\end{theorem}
+
+\emph{Formalisation notes.} The book's proof chooses basis bijections
+making the diagram commute "without loss of generality"; that intermediate
+claim is false (counterexample `repId`/`repZero` in
+\texttt{Chapter6/Examples.lean}, ERRATA E22). The literal existential
+statement is proved by transporting a representation along the isomorphism,
+and representation-isomorphism invariants of the representation maps are
+proved in \texttt{Chapter6/Basic.lean} (\texttt{docs/GAPS.md} \S23).

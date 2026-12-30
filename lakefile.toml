@@ -1,0 +1,28 @@
+name = "Bretto"
+version = "0.1.0"
+defaultTargets = ["Bretto"]
+
+[leanOptions]
+pp.unicode.fun = true
+
+[[lean_lib]]
+name = "Bretto"
+allowNonModules = true
+
+[[lean_exe]]
+name = "bretto-report"
+root = "BrettoReport"
+
+[[require]]
+name = "checkdecls"
+git = "https://github.com/PatrickMassot/checkdecls.git"
+
+[[require]]
+name = "«doc-gen4»"
+git = "https://github.com/leanprover/doc-gen4"
+rev = "v4.36.0"
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"

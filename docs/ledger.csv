@@ -1,0 +1,150 @@
+ref,chapter,kind,page,status,fidelity,lean_decl,erratum_id,notes
+B1.1-cor,1,corollary,16,proved,faithful,Bretto.MultiHypergraph.edgeSimilarity_isKernel,,via Thm 1.1 integral proof
+B1.1-prop-a,1,proposition,12,proved,faithful,Bretto.MultiHypergraph.similarity_eq_zero_iff_of_mem_self,,"general F, F' with i ∈ F {i}; touching maps are a corollary"
+B1.1-prop-b,1,proposition,12,proved,faithful,Bretto.MultiHypergraph.support_eq_of_similarity_eq_one,,"general F, F' with i ∈ F {i}; adds Nonempty index types"
+B1.1-thm,1,theorem,14,proved,corrected,Bretto.MultiHypergraph.similarityMatrix_posSemidef,E5,"book proof invalid (ERRATA E5); strict PD false without injectivity, PSD proved"
+B1.1-thm-pd,1,theorem,14,proved,strengthenedHyp,Bretto.MultiHypergraph.similarityMatrix_posDef,,strict form of B1.1-thm: Jaccard similarity matrix is positive definite for injective f with nonempty values
+B1.2-cor,1,corollary,16,proved,faithful,Bretto.MultiHypergraph.edgeSimilarity_tensor_isKernel,,explicit s ⊗ s' corollary of IsKernel.tensor
+B1.2-degree-dual,1,result,7,proved,corrected,Bretto.MultiHypergraph.maxStarCard_eq_dual_rank_getD,E4,ERRATA E4; star-cardinality form maxStarCard = rank dual unconditionally; loop-free maxDegree form below
+B1.2-prop,1,proposition,16,proved,faithful,Bretto.MultiHypergraph.IsKernel.tensor,,general tensor form; book s (x) s' is the special case
+B1.2-walk-path,1,result,4,proved,convention,Bretto.MultiHypergraph.exists_pathData_of_walkIn,,walk → path extraction with length ≤ n; GAPS §10
+B1.2-walk-path-iff,1,result,4,proved,convention,Bretto.MultiHypergraph.exists_pathData_iff_exists_walkIn,,completes the WalkIn ↔ PathData bridge with PathData.toWalkIn; GAPS §10
+B1.2-walk-path-min,1,result,4,proved,convention,Bretto.MultiHypergraph.exists_pathData_of_walkIn_min,,shortest walk gives an equal-length PathData; GAPS §10
+B1.3-prop,1,proposition,17,proved,strengthenedHyp,Bretto.MultiHypergraph.similarityMetric_isMetric,E6,statement true; book proof unjustified (ERRATA E6); nonempty f values made explicit
+B1.3.1-spectral,1,result,9,proved,faithful,Bretto.MultiHypergraph.normalizedLaplacian_eigenvalues_bounds,,positive-total-degree hypothesis made explicit (zero case gives sum 0)
+B1.3.2.2-pseudometric,1,result,18,proved,strengthenedHyp,Bretto.MultiHypergraph.similarityMetric_isPseudoMetric,,nonempty f values made explicit
+B1.4-prop,1,proposition,20,proved,strengthenedHyp,Bretto.MultiHypergraph.isomorphic_dual_iff,,adds nonempty-edge and full-vertex-type hypotheses
+B1.8-remark,1,remark,8,proved,convention,Bretto.MultiHypergraph.incidenceMatrix_submatrix,,subtype enumerations; existing incidenceMatrix forces ambient type = verts
+B2.1-cor,2,corollary,32,proved,strengthenedHyp,Bretto.MultiHypergraph.isHelly_iff_gilmore,,verts.Nonempty hypothesis added by audit; empty-vertex counterexample in Examples
+B2.1-lemma,2,lemma,24,proved,strengthenedHyp,Bretto.MultiHypergraph.isConnected_lineGraph_iff,,no-empty-edge and no-isolated hypotheses made explicit
+B2.1-prop,2,proposition,24,proved,convention,Bretto.MultiHypergraph.graphLinePreimage_isLinear,,dummy point per star keeps family simple (isolated/one-edge cases); adjacency-level statement
+B2.1-thm,2,theorem,30,proved,faithful,Bretto.MultiHypergraph.hasStrongHellyProperty_iff_triple,,"book proof, induction on family size"
+B2.1.2-gen2sec-size,2,result,26,proved,faithful,Bretto.MultiHypergraph.genTwoSection_size,,
+B2.1.2-neighborhood-dedup,2,result,28,proved,faithful,Bretto.MultiHypergraph.neighborhoodSetHypergraph_hasNoRepeatedHyperedge,,set-valued second version of the neighborhood hypergraph on p. 28
+B2.2-cor,2,corollary,35,proved,strengthenedHyp,Bretto.MultiHypergraph.isDualSubtreeHypergraph_iff_isConformal_and_isChordal_twoSection,,"dualized statement; standing assumptions (Nonempty index, Nonempty verts, no isolated vertex) made explicit; chordality requires a != b (F1)"
+B2.2-lemma-alpha,2,lemma,38,proved,faithful,Bretto.MultiHypergraph.strongStabilityNumber_eq_matchingNumber_dual,,Lemma 2.2 part 3
+B2.2-lemma-iv,2,lemma,38,proved,strengthenedHyp,Bretto.MultiHypergraph.strongStability_le_coveringNumber,,Lemma 2.2 part 4; adds no-isolated-vertex hypothesis
+B2.2-lemma-nu-tau,2,lemma,38,proved,faithful,Bretto.MultiHypergraph.matchingNumber_le_transversalNumber,,Lemma 2.2 part 1
+B2.2-lemma-rho,2,lemma,38,proved,faithful,Bretto.MultiHypergraph.coveringNumber_eq_transversalNumber_dual,,Lemma 2.2 part 2
+B2.2-prop,2,proposition,27,proved,corrected,Bretto.MultiHypergraph.sum_star_card_eq_sum_edge_card,E2,ERRATA E2
+B2.2-thm,2,theorem,35,proved,strengthenedHyp,Bretto.MultiHypergraph.isSubtreeHypergraph_iff_isHelly_and_isChordal_lineGraph,,nonempty-edge hypothesis added by audit; empty-edge counterexample in Examples; chordality requires a != b (F1); reverse via Dirac simplicial edge and dominated-vertex deletion
+B2.3-prop,2,proposition,28,proved,corrected,Bretto.MultiHypergraph.dual_star_inter_card_le_one,E3,intersection bound only; dual simplicity fails for true twins (ERRATA E3)
+B2.3-prop-exact,2,proposition,28,proved,corrected,Bretto.MultiHypergraph.isLinear_dual_iff,E3,exact iff characterization: star antichain + pairwise star intersection at most 1; ERRATA E3
+B2.3-thm,2,theorem,41,proved,faithful,Bretto.MultiHypergraph.IsLinearSpace.order_le_size,,
+B2.4-prop,2,proposition,34,proved,faithful,Bretto.MultiHypergraph.IsSubtreeHypergraph.isHelly,,
+B2.5-prop,2,proposition,34,proved,faithful,Bretto.MultiHypergraph.IsSubtreeHypergraph.isChordal_lineGraph,,minimal-counterexample subtree cycle argument
+B2.6-prop,2,proposition,36,proved,strengthenedHyp,Bretto.MultiHypergraph.isConformal_iff_isHelly_dual,,side conditions made explicit (GAPS 13/16)
+B2.7-cliques,2,result,36,proved,strengthenedHyp,Bretto.MultiHypergraph.isHelly_iff_forall_maximalHyperedge_dual_iff_maximalClique_lineGraph,,Prop. 2.7(ii) second equivalence; no-empty-edge hypothesis explicit; ties to lineGraphIsoDualTwoSection (identity on vertices)
+B2.7-iso,2,definition,36,defined,faithful,Bretto.MultiHypergraph.lineGraphIsoDualTwoSection,,
+B2.8-prop,2,proposition,39,proved,faithful,Bretto.MultiHypergraph.IsSubtreeHypergraph.hasKonigProperty,,leaf induction on host tree
+B3.1-cor,3,corollary,45,proved,faithful,Bretto.MultiHypergraph.chromaticNumber_le_maxStarCard_add_one,,proved directly by greedy colouring; independent of refined Thm 3.2
+B3.1-lemma,3,lemma,46,proved,faithful,Bretto.MultiHypergraph.strongChromaticNumber_eq_chromaticNumber_twoSection,,
+B3.1-prop,3,proposition,44,proved,faithful,Bretto.MultiHypergraph.chromaticNumber_mul_stabilityNumber_ge_order,,
+B3.1-thm,3,theorem,45,proved,faithful,Bretto.colorable_maxDegree_of_connected_of_ne_top_of_not_isOddCycleGraph,,"quoted (Brooks 1941); proved via induction on vertices with cut-vertex, 2-cut and greedy cases"
+B3.2-cor,3,corollary,52,proved,faithful,Bretto.MultiHypergraph.isBicolorable_of_isEdgeTransitive_of_not_isVertexTransitive,,direct orbit colouring; avoids Thm 3.4 auxiliary hypergraph
+B3.2-lemma-i,3,lemma,47,proved,faithful,Bretto.MultiHypergraph.IsGoodKColoring.isTransversal,,uses pointwise k <= card instead of Option co-rank
+B3.2-lemma-ii,3,lemma,47,proved,faithful,Bretto.MultiHypergraph.IsGoodKColoring.isStrongKColoring,,uses pointwise card <= k instead of Option rank
+B3.2-prop,3,proposition,44,proved,faithful,Bretto.MultiHypergraph.chromaticNumber_add_stabilityNumber_le_order_add_one,,
+B3.2-thm,3,theorem,45,proved,corrected,Bretto.MultiHypergraph.chromaticNumber_le_maxStarCard_of_isConnected_of_isLinear,E11,"Δ=1 exception added, printed form false (E11); χ=Δ+1 in exceptional branches; connected case; brute-force audited n<=6"
+B3.2-thm-disconnected,3,theorem,45,proved,corrected,Bretto.MultiHypergraph.chromaticNumber_le_maxStarCard_or_component_exceptions,,componentwise Brooks form; Δ=1 corrected; odd-cycle/complete exceptional components; exact χ=Δ+1
+B3.2.2-strong-equitable,3,result,47,proved,faithful,Bretto.MultiHypergraph.IsStrongKColoring.isEquitableKColoring,,
+B3.3-lemma,3,lemma,49,proved,faithful,Bretto.MultiHypergraph.intersectingNumber_le_chromaticIndex,,first inequality q >= Delta_0; second is maxStarCard_le_intersectingNumber
+B3.3-lemma-full,3,lemma,49,proved,faithful,Bretto.MultiHypergraph.maxStarCard_le_intersectingNumber_le_chromaticIndex,,combined chain maxStarCard <= intersectingNumber <= chromaticIndex
+B3.3-thm,3,theorem,50,proved,faithful,Bretto.MultiHypergraph.isBicolorable_of_forall_not_isSterboulCycle,,follows Défossez 2005 DFS arborescence recolouring proof; IsSterboulCycle matches paper definition
+B3.4-lemma-a,3,lemma,49,proved,faithful,Bretto.MultiHypergraph.chromaticIndex_eq_chromaticNumber_lineGraph,,
+B3.4-lemma-b,3,lemma,49,proved,faithful,Bretto.MultiHypergraph.chromaticIndex_eq_chromaticNumber_twoSection_dual,,
+B3.4-thm,3,theorem,50,proved,corrected,Bretto.MultiHypergraph.exists_vertexOrbitPartition_rank_sum_and_transitive,E23,vertex-orbit partition; trace hypergraph e_i ∩ V_t; both edge- and vertex-transitive; rank sum; ERRATA E23
+B3.4-thm-one-part,3,theorem,50,proved,strengthenedHyp,Bretto.MultiHypergraph.exists_isKPartition_rank_sum_of_isEdgeTransitive,,trivial one-part partition corollary; superseded by B3.4-thm (vertex-orbit decomposition)
+B3.5-thm,3,theorem,53,proved,faithful,Bretto.MultiHypergraph.isBicolorable_of_isSubtreeHypergraph,,
+B3.6-thm,3,theorem,53,proved,faithful,Bretto.MultiHypergraph.order_le_size_of_isCritical,,
+B3.7-thm,3,theorem,53,proved,faithful,Bretto.colorable_four_iff_isBicolorable_oddCycleHypergraph,,uses IsMinimalOddCycleSet convention (GAPS 17)
+B4.1-cor,4,corollary,66,proved,faithful,Bretto.MultiHypergraph.IsBalanced.hasStrongHellyProperty,,Cor. 4.1
+B4.1-lemma,4,lemma,57,proved,faithful,Bretto.MultiHypergraph.IsGraph.size_le,,Mantel's theorem (1907)
+B4.1-prop,4,proposition,64,proved,faithful,Bretto.MultiHypergraph.IsIntervalHypergraph.isUnimodularHypergraph,,consecutive-ones row signing + Ghouila-Houri sufficiency
+B4.1-remark-total-implies-balanced,4,remark,64,proved,faithful,Bretto.MultiHypergraph.IsTotallyBalanced.isBalanced,,total balanced ⇒ balanced; cycle/chord and M_l matrix characterizations deferred
+B4.1-thm1,4,theorem,59,proved,faithful,Bretto.MultiHypergraph.IsIntervalHypergraph.hasKColoring_two,,Theorem 4.1(1)
+B4.1-thm2,4,theorem,59,proved,faithful,Bretto.MultiHypergraph.IsIntervalHypergraph.half_le_stabilityNumber,,Theorem 4.1(2)
+B4.1-thm3,4,theorem,59,proved,faithful,Bretto.MultiHypergraph.IsIntervalHypergraph.size_le_of_triangleFree,,endpoint graph Γ(H) + Mantel; triangle-free via Γ(H); no-repeated-edge side condition explicit
+B4.10-prop,4,proposition,75,proved,faithful,Bretto.MultiHypergraph.isArboreal_iff_isHelly_and_isChordal_lineGraph,,chordality requires a != b (F1); no extra hypothesis
+B4.10-thm,4,theorem,69,proved,faithful,Bretto.MultiHypergraph.IsNormalHypergraph.isBicolorable,,
+B4.11-prop,4,proposition,77,proved,strengthenedHyp,Bretto.MultiHypergraph.isAlphaAcyclic_iff_exists_hypertreeDecomposition_singleton,,verts.Nonempty hypothesis added by audit
+B4.11-thm,4,theorem,69,proved,faithful,Bretto.MultiHypergraph.isNormalHypergraph_iff_forall_partial_hasKonigProperty,,
+B4.12-prop,4,proposition,80,proved,faithful,Bretto.MultiHypergraph.isPlanarHypergraph_iff_isPlanarHypergraph_dual,,
+B4.12-thm-ab,4,theorem,72,proved,strengthenedHyp,Bretto.MultiHypergraph.isAlphaAcyclic_iff_isDualSubtreeHypergraph,,verts.Nonempty hypothesis added by audit; a-acyclicity uses canonical reduced induced subhypergraphs
+B4.12-thm-ad,4,theorem,72,proved,corrected,Bretto.MultiHypergraph.isAlphaAcyclic_iff_isConformal_and_isChordal_twoSection,E10,printed (d) (>3) and earlier >=3 fix both false (ERRATA E10); true BFM-Y form is conformal + chordal 2-section; verts.Nonempty added because empty-vertex edgeless hypergraph is a-acyclic but not conformal
+B4.12-thm-ae,4,theorem,72,proved,faithful,Bretto.MultiHypergraph.isAlphaAcyclic_iff_grahamReducible,,a-acyclicity uses canonical reduced induced subhypergraphs; via join tree <-> Graham reduction
+B4.13-prop,4,proposition,81,proved,corrected,Bretto.MultiHypergraph.Hypermap.plane_euler,E14,"E14: printed = 2 corrected to 1 + c; combinatorial rotation-system faces, topological extraction not formalised"
+B4.13-prop-connected,4,proposition,81,proved,faithful,Bretto.MultiHypergraph.Hypermap.plane_euler_connected,E14,connected case: book prints = 2; E14 correction trivial here
+B4.13-prop-star,4,proposition,81,proved,corrected,Bretto.MultiHypergraph.Hypermap.plane_euler_star,E14,E14: printed = 2 corrected to 1 + c; equivalent to the first display by ∑|H(x)| = ∑|e_i|
+B4.13-thm-ab,4,theorem,73,proved,faithful,Bretto.MultiHypergraph.isBetaAcyclic_iff_isTotallyBalanced,,
+B4.13-thm-ac,4,theorem,73,proved,corrected,Bretto.MultiHypergraph.isBetaAcyclic_iff_forall_subhypergraph_isAlphaAcyclic,,book-faithful all-subhypergraph (all partial hypergraphs) reading; maximal contained-edge reading F10 refuted by cH counterexample in Examples
+B4.2-cor,4,corollary,70,proved,faithful,Bretto.MultiHypergraph.IsSubtreeHypergraph.isNormalHypergraph,,Cor. 4.2
+B4.2-lemma,4,lemma,60,proved,faithful,Bretto.MultiHypergraph.IsUnimodularHypergraph.closure,,"dual, induced, contained-edge subhypergraph, partial hypergraph: transpose/submatrix closure"
+B4.2-prop-bal,4,proposition,64,proved,faithful,Bretto.MultiHypergraph.IsBalanced.partialHypergraph,,
+B4.2-prop-tot,4,proposition,64,proved,faithful,Bretto.MultiHypergraph.IsTotallyBalanced.partialHypergraph,,
+B4.2-remark-bipartite,4,remark,69,proved,faithful,Bretto.MultiHypergraph.IsGraph.isPerfectGraph_of_isBipartite,,"cited in book; direct proof (omega <= 2), no Koenig bridge needed"
+B4.2-remark-chordal,4,remark,69,proved,faithful,Bretto.MultiHypergraph.IsGraph.isPerfectGraph_of_isChordal,,cited in book; Dirac simplicial vertex (adapted PaperLib) + induction
+B4.3-cor,4,corollary,78,proved,faithful,Bretto.MultiHypergraph.isAlphaAcyclic_iff_hypertreeWidth_le_one,,
+B4.3-prop,4,proposition,65,proved,faithful,Bretto.MultiHypergraph.isBalanced_iff_subhypergraph_and_induced,,all three clauses: (1) ⇔ (2) contained-edge subhypergraphs ⇔ (3) induced subhypergraphs
+B4.3-prop-fwd,4,proposition,65,proved,faithful,Bretto.MultiHypergraph.IsBalanced.induced,,Prop. 4.3 (1)=>(3) direction
+B4.3-prop-induced,4,proposition,65,proved,faithful,Bretto.MultiHypergraph.isBalanced_iff_induced,,induced-only form; superseded by B4.3-prop (all three clauses)
+B4.3-prop-totally,4,proposition,65,proved,faithful,Bretto.MultiHypergraph.isTotallyBalanced_iff_subhypergraph_and_induced,,totally balanced form; contained-edge subhypergraph and induced equivalences
+B4.3-prop-totally-induced,4,proposition,65,proved,faithful,Bretto.MultiHypergraph.isTotallyBalanced_iff_induced,,induced-only totally balanced form; superseded by B4.3-prop-totally
+B4.3-thm,4,theorem,60,proved,faithful,Bretto.MultiHypergraph.IsIntervalHypergraph.isHelly,,Theorem 4.3
+B4.4-prop,4,proposition,66,proved,faithful,Bretto.MultiHypergraph.isBalanced_iff_isBalanced_dual,,
+B4.4-prop-totally,4,proposition,66,proved,faithful,Bretto.MultiHypergraph.isTotallyBalanced_iff_isTotallyBalanced_dual,,
+B4.4-thm,4,theorem,60,proved,faithful,Bretto.MultiHypergraph.IsIntervalHypergraph.hasKonigProperty,,via Prop 2.8 (interval = subtree on enumeration path)
+B4.5-coarboreal,4,result,75,proved,strengthenedHyp,Bretto.MultiHypergraph.isCoArboreal_iff_isConformal_and_forall_cycle,,nonempty-edge and no-isolated-vertex hypotheses added by audit
+B4.5-prop-conformal,4,proposition,66,proved,strengthenedHyp,Bretto.MultiHypergraph.IsBalanced.isConformal,,no-isolated-vertex hypothesis added by audit; edgeless and loop counterexamples in Examples
+B4.5-prop-helly,4,proposition,66,proved,faithful,Bretto.MultiHypergraph.IsBalanced.isHelly,,Prop. 4.5 Helly part
+B4.5-thm,4,theorem,61,proved,faithful,Bretto.MultiHypergraph.isUnimodularHypergraph_iff_hereditaryDiscrepancy_le_one,,Ghouila-Houri; polyhedral integrality + adjugate parity
+B4.5-thm-equiv2,4,theorem,61,proved,faithful,Bretto.MultiHypergraph.isUnimodularHypergraph_iff_forall_induced_hasEquitableColoring_two,,Thm 4.5 (1)<->(2) equitable form; (1)<->(3) is B4.5-thm
+B4.6-prop,4,proposition,67,proved,strengthenedHyp,Bretto.MultiHypergraph.IsTotallyBalanced.forall_subhypergraph_isSubtreeHypergraph,,totally balanced form; explicit nonempty-vertex and nonempty-edge standing hypotheses
+B4.7-prop,4,proposition,67,proved,strengthenedHyp,Bretto.MultiHypergraph.isTotallyBalanced_iff_forall_partial_isDualSubtreeHypergraph,E1,iff for all partial hypergraphs with nonempty verts; simple standing hypothesis for the converse; cf. ERRATA E1
+B4.7-thm,4,theorem,62,proved,faithful,Bretto.MultiHypergraph.discrepancy_le,,finite-sum Chernoff bound (Thm 4.6); boundary cases checked
+B4.8-prop,4,proposition,68,proved,corrected,Bretto.MultiHypergraph.isBalanced_iff_chromaticNumber_induced_le_two,E1,statement true (Berge) but book proof via Thm 4.8 broken; ERRATA E1
+B4.8-thm,4,theorem,66,proved,corrected,Bretto.MultiHypergraph.IsTotallyBalanced.isSubtreeHypergraph,E1,book parentheses: false for balanced (C4); ERRATA E1; standing hyps explicit (F3)
+B4.9-prop,4,proposition,69,proved,strengthenedHyp,Bretto.MultiHypergraph.isNormalHypergraph_iff_isHelly_and_isPerfectGraph_lineGraph,,verts.Nonempty and nonempty-edge hypotheses added by audit; Helly direction proved separately
+B4.9-prop-helly,4,proposition,69,proved,strengthenedHyp,Bretto.MultiHypergraph.IsNormalHypergraph.isHelly,,Prop. 4.9 Helly direction; verts.Nonempty hypothesis
+B4.9-thm,4,theorem,68,proved,strengthenedHyp,Bretto.MultiHypergraph.isPerfectGraph_iff_isPerfectGraph_complementGraph,,Gasparian minimal-imperfect + rank argument (ABᵀ = J - I); IsGraph hypothesis added by audit
+B4.9-thm-theta,4,theorem,69,proved,convention,Bretto.MultiHypergraph.isPerfectGraph_iff_forall_induced_cliqueCoverNumber_eq_stabilityNumber,,θ = α form of perfectness via the Perfect Graph Theorem; θ is the book's min clique partition (p. 68)
+B5.1-def-morph,5,definition,84,defined,convention,Bretto.MultiHypergraph.IsContainedMorphism,,containment morphism; distinct from Ch. 1 equality morphism
+B5.1-prop,5,proposition,86,proved,strengthenedHyp,Bretto.MultiHypergraph.reductionHypergraph_edge_eq_insert_neighborSet,,neighborhood form for arbitrary B; dedup and O(m^2) deferred
+B5.1-remark,5,remark,91,proved,faithful,Bretto.MultiHypergraph.touchingEdges_eq_neighborhoodHypergraph_lineGraph,,
+B5.2-prop,5,proposition,87,proved,faithful,Bretto.MultiHypergraph.exists_isContainedMorphism_reductionHypergraph_of_isTouchingCover,E21,proved under Algorithm 6 touching cover via constant morphism; printed RAO map counterexample in Examples; ERRATA E21
+B5.2-prop-star,5,proposition,87,proved,strengthenedHyp,Bretto.MultiHypergraph.exists_isContainedMorphism_reductionHypergraph,,star-cover special case of B5.2-prop
+B5.2.1-def-re,5,definition,84,defined,faithful,Bretto.MultiHypergraph.reductionSetHypergraph,,set-valued deduplicated RE view of the indexed RH
+B5.2.1-def-rh,5,definition,84,defined,convention,Bretto.MultiHypergraph.reductionHypergraph,,B-parameterized indexed RH; duplicate edges kept
+B5.2.1-lemma-i,5,lemma,88,proved,faithful,Bretto.MultiHypergraph.greedyReduction_size_eq_iff_all_isolated,,greedy cover from Algorithm 6 Step 2; set-valued RE; holds without simplicity
+B5.2.1-lemma-ii,5,lemma,88,proved,corrected,Bretto.MultiHypergraph.greedyReduction_size_gt_iff,E15,E15 correction: ≥2 not >2 hyperedges; set-valued RE; component condition as ∃ non-isolated edge
+B5.2.2-alg8-graph,5,definition,90,defined,faithful,Bretto.MultiHypergraph.reductionGraph,,
+B5.2.2-lemma,5,lemma,92,proved,faithful,Bretto.MultiHypergraph.isConnected_iff_isConnected_reductionHypergraph_of_isAlg9TierCover,,Algorithm 9 tier cover + standing hne/no-isolated; both directions
+B5.2.2-lemma-conn-bwd,5,lemma,92,proved,faithful,Bretto.MultiHypergraph.isConnected_of_isConnected_reductionHypergraph,,any touching cover; via line graph connectivity
+B5.2.2-lemma-conn-fwd,5,lemma,92,proved,faithful,Bretto.MultiHypergraph.isConnected_reductionHypergraph_of_isAlg9TierCover,,Algorithm 9 tier cover from spanning tree of L(H)
+B5.3-prop,5,proposition,92,proved,corrected,Bretto.MultiHypergraph.isConnected_iff_exists_alg9TierCover_and_reachesSingle,E24,iterated Algorithm 9 reductions reach single hyperedge iff H connected; printed component wording corrected; ERRATA E24
+B5.4-prop,5,proposition,93,proved,faithful,Bretto.MultiHypergraph.HypergraphIso.reductionHypergraph_isomorphic,,
+B5.5-prop,5,proposition,94,proved,faithful,Bretto.MultiHypergraph.exists_pullback_isInducedSubhypergraphPartition,,pullback along any contained morphism f : H → RH; empty preimages allowed
+B6.1-def,6,definition,95,defined,faithful,Bretto.DirHypergraph,,"index i stored in the limb, p.95"
+B6.1-def-simple,6,definition,96,defined,convention,Bretto.DirHypergraph.IsSimple,,"distinct-index reading; e=a case unsatisfiable as printed, GAPS 23"
+B6.1-lemma-conn,6,lemma,98,proved,corrected,Bretto.DirHypergraph.isConnected_of_lineDigraph_isConnected,E18,only (<=) direction holds; (=>) refuted by vShapeDir (ERRATA E18)
+B6.1-lemma-strong,6,lemma,98,proved,corrected,Bretto.DirHypergraph.lineDigraph_isStronglyConnected_of_isStronglyConnected,E18,only (=>) direction holds; (<=) refuted by sinkTailDir (ERRATA E18)
+B6.1-prop,6,proposition,99,proved,faithful,Bretto.DirHypergraph.twoKUniform_degree_sums,,
+B6.1-thm,6,theorem,101,proved,strengthenedHyp,Bretto.DirHypergraph.isEulerian_iff_posDeg_eq_negDeg,,verts.Nonempty added (standing assumption); Hierholzer splicing proof via maximal simple closed walk
+B6.2-lemma,6,lemma,103,proved,strengthenedHyp,Bretto.DirHypergraph.isEulerian_iff_lineDigraph_isHamiltonian,,IsHamiltonian requires 1 <= len; Nonempty ι added (standing assumption)
+B6.2-prop,6,proposition,99,proved,corrected,Bretto.DirHypergraph.lineDigraph_isomorphic_twoSection_dualDir_reverse,E8,"printed form false; dual must be reversed, ERRATA E8"
+B6.3-lemma,6,lemma,105,proved,strengthenedHyp,Bretto.DirHypergraph.exists_negDeg_eq_zero_and_posDeg_eq_zero,,verts.Nonempty added by audit
+B6.3-prop,6,proposition,100,proved,strengthenedHyp,Bretto.DirHypergraph.exists_linear_lineDigraph_isomorphic,,∀v∈verts added for the vertex bijection
+B6.4-prop,6,proposition,104,proved,corrected,Bretto.DirHypergraph.lineDigraph_isEulerian_of_linear,E16,connectedness of L(H) added (ERRATA E16); Nonempty ι added (standing assumption); corollary of Thm 6.1
+B6.4.1-iso,6,definition,107,defined,faithful,Bretto.DirHypergraph.DirIso,,
+B6.4.2-rep,6,definition,108,defined,convention,Bretto.DirHypergraph.AlgebraicRepresentation,,partial maps read as linear maps; basis sets by cardinality
+B6.4.3-rep-iso,6,definition,108,defined,faithful,Bretto.DirHypergraph.AlgebraicRepresentationIso,,
+B6.4.3-thm,6,theorem,109,proved,corrected,Bretto.DirHypergraph.exists_isomorphic_representations,E22,"literal existential proved by transporting R; printed proof's R≈R' / commuting-bijection claim false (repId_not_iso_repZero, ERRATA E22)"
+B6.5-prop,6,proposition,105,proved,faithful,Bretto.DirHypergraph.hasNoHypercycle_iff_lineDigraph,,
+B7.1.1-def,7,definition,112,defined,convention,Bretto.MultiHypergraph.IsMolecularHypergraph,,"deg(x)=2 read as |e|=2, GAPS 24"
+B7.1.2-def,7,definition,112,defined,faithful,Bretto.MultiHypergraph.minimalForbiddenHypergraph,,
+B7.1.4-def,7,definition,113,defined,convention,Bretto.cspHypergraph,,"scopes as finsets; order forgotten, GAPS 24"
+B7.1.6-def,7,definition,114,defined,convention,Bretto.imageHypergraph,,"rational distances, GAPS 24"
+B4.6-gap-1-faces,4,definition,78-81,open_gap,open,,,GAPS §21 step 1: define topological faces of HasIncidencePlanarEmbedding as connected components of the complement in R^2
+B4.6-gap-2-rotation-system,4,theorem,78-81,open_gap,open,,,GAPS §21 step 2: extract a Hypermap rotation system from HasIncidencePlanarEmbedding with face bijection
+B4.6-gap-3-thm4.14-equiv,4,theorem,80-81,open_gap,open,,,GAPS §21 step 3: prove Theorem 4.14(i)<->(ii)<->(iii) and Lemma 4.4 for topological curve-embedding faces
+B4.6-gap-4-euler-topological,4,proposition,80,open_gap,open,,E14,"GAPS §21 step 4: instantiate Proposition 4.13 (E14-corrected n - m + f = 1 + c) for topological faces, removing c <= f"
