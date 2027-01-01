@@ -15,6 +15,7 @@ import Bretto.Chapter3.Statements
 import Bretto.Chapter3.Examples
 import Bretto.Chapter4.Basic
 import Bretto.Chapter4.BalancedMatrix
+import Bretto.Chapter4.GammaAcyclicity
 import Bretto.Chapter4.Faces
 import Bretto.Chapter4.Statements
 import Bretto.Chapter4.Examples
