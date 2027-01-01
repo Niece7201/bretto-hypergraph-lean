@@ -940,89 +940,260 @@ private def castLinEquiv {k : Type w} [Field k] {M : ι → ModuleCat.{w} k}
   exact LinearEquiv.refl k (M a)
 
 omit [DecidableEq V] [DecidableEq ι] in
-/-- Theorem 6.3 (§6.4.3, p. 109): isomorphic `2k`-uniform dirhypergraphs
-with algebraic representations have isomorphic representations.
-The printed proof chooses basis bijections making diagram 6.1 commute
-"without loss of generality" (`docs/GAPS.md` §23); the existential
-statement is proved by transporting `R` along the dirhypergraph
-isomorphism `H ≅ H'`. -/
-@[bretto "B6.4.3-thm" (page := 109) (status := proved) (fidelity := corrected)
-  (note := "literal existential proved by transporting R; printed proof's R≈R' / commuting-bijection claim false (repId_not_iso_repZero, ERRATA E22)")]
-theorem exists_isomorphic_representations {k : Type w} [Field k]
+/-- Theorem 6.3 (§6.4.3, pp. 109–110), faithful sub-representation form:
+given two isomorphic `2k`-uniform dirhypergraphs `H` and `H'` equipped with
+algebraic representations `R` and `R'`, there exist isomorphic algebraic
+representations `W` (on the subspaces `span (R.basisTail i)`,
+`span (R.basisHead i)` of `R`) and `W'` (on the subspaces
+`span (R'.basisTail j)`, `span (R'.basisHead j)` of `R'`) whose
+representation maps are all bijective.
+
+This follows Bretto's actual proof (`page-119.tex`–`page-120.tex`):
+`2k`-uniformity yields bijections between `basisTail i` and `basisHead i`
+and between the corresponding bases of `R` and `R'`, which extend uniquely
+to linear equivalences on the spanned subspaces making diagram (6.1) commute. -/
+@[bretto "B6.4.3-thm-subrep" (page := 109) (status := proved) (fidelity := faithful)
+  (note := "faithful sub-representation form matching Bretto's proof on the basis-spanned subspaces of R and R', with bijective representation maps")]
+theorem exists_isomorphic_subrepresentations {k : Type w} [Field k]
     {V' : Type*} {ι' : Type*} [Fintype ι'] [DecidableEq V'] [DecidableEq ι']
     {H : DirHypergraph V ι} {H' : DirHypergraph V' ι'} {k0 : ℕ}
-    (_hH : H.IsTwoKUniform k0) (_hH' : H'.IsTwoKUniform k0)
+    (hH : H.IsTwoKUniform k0) (hH' : H'.IsTwoKUniform k0)
     (hiso : H.IsomorphicDir H')
     {Vp Vm : ι → ModuleCat.{w} k} {V'p V'm : ι' → ModuleCat.{w} k}
     (R : AlgebraicRepresentation H Vp Vm)
-    (_R' : AlgebraicRepresentation H' V'p V'm) :
+    (R' : AlgebraicRepresentation H' V'p V'm) :
+    let Wp : ι → ModuleCat.{w} k := fun i =>
+      ModuleCat.of k (Submodule.span k (R.basisTail i : Set (Vp i)))
+    let Wm : ι → ModuleCat.{w} k := fun i =>
+      ModuleCat.of k (Submodule.span k (R.basisHead i : Set (Vm i)))
+    let Wp' : ι' → ModuleCat.{w} k := fun j =>
+      ModuleCat.of k (Submodule.span k (R'.basisTail j : Set (V'p j)))
+    let Wm' : ι' → ModuleCat.{w} k := fun j =>
+      ModuleCat.of k (Submodule.span k (R'.basisHead j : Set (V'm j)))
+    ∃ (W : AlgebraicRepresentation H Wp Wm)
+      (W' : AlgebraicRepresentation H' Wp' Wm'),
+      (∀ i, Function.Bijective (W.map i)) ∧
+      (∀ j, Function.Bijective (W'.map j)) ∧
+      Nonempty (AlgebraicRepresentationIso W W') := by
+  classical
+  obtain ⟨e⟩ := hiso
+  let g := e.edgeEquiv
+  let Wp : ι → ModuleCat.{w} k := fun i =>
+    ModuleCat.of k (Submodule.span k (R.basisTail i : Set (Vp i)))
+  let Wm : ι → ModuleCat.{w} k := fun i =>
+    ModuleCat.of k (Submodule.span k (R.basisHead i : Set (Vm i)))
+  let Wp' : ι' → ModuleCat.{w} k := fun j =>
+    ModuleCat.of k (Submodule.span k (R'.basisTail j : Set (V'p j)))
+  let Wm' : ι' → ModuleCat.{w} k := fun j =>
+    ModuleCat.of k (Submodule.span k (R'.basisHead j : Set (V'm j)))
+  -- Bases of the four spanned subspaces, indexed by the original basis finsets.
+  let bTp : ∀ i, Module.Basis ↥(R.basisTail i) k (Wp i) := fun i =>
+    (Module.Basis.span (R.basisTail_independent i)).map
+      (LinearEquiv.ofEq _ _ (by ext v; simp))
+  let bTm : ∀ i, Module.Basis ↥(R.basisHead i) k (Wm i) := fun i =>
+    (Module.Basis.span (R.basisHead_independent i)).map
+      (LinearEquiv.ofEq _ _ (by ext v; simp))
+  let bTp' : ∀ j, Module.Basis ↥(R'.basisTail j) k (Wp' j) := fun j =>
+    (Module.Basis.span (R'.basisTail_independent j)).map
+      (LinearEquiv.ofEq _ _ (by ext v; simp))
+  let bTm' : ∀ j, Module.Basis ↥(R'.basisHead j) k (Wm' j) := fun j =>
+    (Module.Basis.span (R'.basisHead_independent j)).map
+      (LinearEquiv.ofEq _ _ (by ext v; simp))
+  -- Cardinality equalities from 2k-uniformity.
+  have hcardTp : ∀ i, Fintype.card ↥(R.basisTail i) = k0 := fun i => by
+    rw [Fintype.card_coe, R.basisTail_card i, (hH i).1]
+  have hcardTm : ∀ i, Fintype.card ↥(R.basisHead i) = k0 := fun i => by
+    rw [Fintype.card_coe, R.basisHead_card i, (hH i).2]
+  have hcardTp' : ∀ j, Fintype.card ↥(R'.basisTail j) = k0 := fun j => by
+    rw [Fintype.card_coe, R'.basisTail_card j, (hH' j).1]
+  have hcardTm' : ∀ j, Fintype.card ↥(R'.basisHead j) = k0 := fun j => by
+    rw [Fintype.card_coe, R'.basisHead_card j, (hH' j).2]
+  -- Bijections between the basis index sets.
+  let eTail : ∀ i, ↥(R.basisTail i) ≃ ↥(R'.basisTail (g i)) := fun i =>
+    Fintype.equivOfCardEq ((hcardTp i).trans (hcardTp' (g i)).symm)
+  let eHead : ∀ i, ↥(R.basisHead i) ≃ ↥(R'.basisHead (g i)) := fun i =>
+    Fintype.equivOfCardEq ((hcardTm i).trans (hcardTm' (g i)).symm)
+  let eMap : ∀ i, ↥(R.basisTail i) ≃ ↥(R.basisHead i) := fun i =>
+    Fintype.equivOfCardEq ((hcardTp i).trans (hcardTm i).symm)
+  let eMap' : ∀ j, ↥(R'.basisTail j) ≃ ↥(R'.basisHead j) := fun j =>
+    (Equiv.cast (congrArg (fun x => ↥(R'.basisTail x))
+      (Equiv.apply_symm_apply g j).symm)).trans
+      ((eTail (g.symm j)).symm.trans
+        ((eMap (g.symm j)).trans
+          ((eHead (g.symm j)).trans
+            (Equiv.cast (congrArg (fun x => ↥(R'.basisHead x))
+              (Equiv.apply_symm_apply g j))))))
+  -- Linear equivalences induced by the basis bijections.
+  let α : ∀ i, Wp i ≃ₗ[k] Wp' (g i) := fun i =>
+    (bTp i).equiv (bTp' (g i)) (eTail i)
+  let β : ∀ i, Wm i ≃ₗ[k] Wm' (g i) := fun i =>
+    (bTm i).equiv (bTm' (g i)) (eHead i)
+  let mapEquiv : ∀ i, Wp i ≃ₗ[k] Wm i := fun i =>
+    (bTp i).equiv (bTm i) (eMap i)
+  let mapEquiv' : ∀ j, Wp' j ≃ₗ[k] Wm' j := fun j =>
+    (bTp' j).equiv (bTm' j) (eMap' j)
+  -- Helper: finset of basis vectors of a `Module.Basis`.
+  let W : AlgebraicRepresentation H Wp Wm :=
+    { basisTail := fun i => Finset.univ.image (bTp i)
+      basisHead := fun i => Finset.univ.image (bTm i)
+      basisTail_card := fun i => by
+        rw [Finset.card_image_of_injective _ (bTp i).injective,
+          Finset.card_univ, Fintype.card_coe, R.basisTail_card i]
+      basisHead_card := fun i => by
+        rw [Finset.card_image_of_injective _ (bTm i).injective,
+          Finset.card_univ, Fintype.card_coe, R.basisHead_card i]
+      basisTail_independent := fun i => by
+        have hlin : LinearIndependent k (bTp i) := (bTp i).linearIndependent
+        have hcomp : (fun x : ↥(Finset.univ.image (bTp i)) => (x : Wp i)) =
+            (bTp i) ∘ (Equiv.ofBijective (fun a => (⟨bTp i a, Finset.mem_image_of_mem _ (Finset.mem_univ a)⟩ : ↥(Finset.univ.image (bTp i))))
+              ⟨fun a b h => (bTp i).injective (congrArg Subtype.val h),
+               fun ⟨y, hy⟩ => by
+                 obtain ⟨a, -, rfl⟩ := Finset.mem_image.mp hy
+                 exact ⟨a, rfl⟩⟩).symm := by
+          funext x
+          have hx := (Equiv.apply_symm_apply
+            (Equiv.ofBijective (fun a => (⟨bTp i a, Finset.mem_image_of_mem _ (Finset.mem_univ a)⟩ : ↥(Finset.univ.image (bTp i))))
+              ⟨fun a b h => (bTp i).injective (congrArg Subtype.val h),
+               fun ⟨y, hy⟩ => by
+                 obtain ⟨a, -, rfl⟩ := Finset.mem_image.mp hy
+                 exact ⟨a, rfl⟩⟩) x)
+          exact (congrArg Subtype.val hx).symm
+        rw [hcomp]
+        exact hlin.comp _ (Equiv.injective _)
+      basisHead_independent := fun i => by
+        have hlin : LinearIndependent k (bTm i) := (bTm i).linearIndependent
+        have hcomp : (fun x : ↥(Finset.univ.image (bTm i)) => (x : Wm i)) =
+            (bTm i) ∘ (Equiv.ofBijective (fun a => (⟨bTm i a, Finset.mem_image_of_mem _ (Finset.mem_univ a)⟩ : ↥(Finset.univ.image (bTm i))))
+              ⟨fun a b h => (bTm i).injective (congrArg Subtype.val h),
+               fun ⟨y, hy⟩ => by
+                 obtain ⟨a, -, rfl⟩ := Finset.mem_image.mp hy
+                 exact ⟨a, rfl⟩⟩).symm := by
+          funext x
+          have hx := (Equiv.apply_symm_apply
+            (Equiv.ofBijective (fun a => (⟨bTm i a, Finset.mem_image_of_mem _ (Finset.mem_univ a)⟩ : ↥(Finset.univ.image (bTm i))))
+              ⟨fun a b h => (bTm i).injective (congrArg Subtype.val h),
+               fun ⟨y, hy⟩ => by
+                 obtain ⟨a, -, rfl⟩ := Finset.mem_image.mp hy
+                 exact ⟨a, rfl⟩⟩) x)
+          exact (congrArg Subtype.val hx).symm
+        rw [hcomp]
+        exact hlin.comp _ (Equiv.injective _)
+      map := fun i => (mapEquiv i).toLinearMap }
+  let W' : AlgebraicRepresentation H' Wp' Wm' :=
+    { basisTail := fun j => Finset.univ.image (bTp' j)
+      basisHead := fun j => Finset.univ.image (bTm' j)
+      basisTail_card := fun j => by
+        rw [Finset.card_image_of_injective _ (bTp' j).injective,
+          Finset.card_univ, Fintype.card_coe, R'.basisTail_card j]
+      basisHead_card := fun j => by
+        rw [Finset.card_image_of_injective _ (bTm' j).injective,
+          Finset.card_univ, Fintype.card_coe, R'.basisHead_card j]
+      basisTail_independent := fun j => by
+        have hlin : LinearIndependent k (bTp' j) := (bTp' j).linearIndependent
+        have hcomp : (fun x : ↥(Finset.univ.image (bTp' j)) => (x : Wp' j)) =
+            (bTp' j) ∘ (Equiv.ofBijective (fun a => (⟨bTp' j a, Finset.mem_image_of_mem _ (Finset.mem_univ a)⟩ : ↥(Finset.univ.image (bTp' j))))
+              ⟨fun a b h => (bTp' j).injective (congrArg Subtype.val h),
+               fun ⟨y, hy⟩ => by
+                 obtain ⟨a, -, rfl⟩ := Finset.mem_image.mp hy
+                 exact ⟨a, rfl⟩⟩).symm := by
+          funext x
+          have hx := (Equiv.apply_symm_apply
+            (Equiv.ofBijective (fun a => (⟨bTp' j a, Finset.mem_image_of_mem _ (Finset.mem_univ a)⟩ : ↥(Finset.univ.image (bTp' j))))
+              ⟨fun a b h => (bTp' j).injective (congrArg Subtype.val h),
+               fun ⟨y, hy⟩ => by
+                 obtain ⟨a, -, rfl⟩ := Finset.mem_image.mp hy
+                 exact ⟨a, rfl⟩⟩) x)
+          exact (congrArg Subtype.val hx).symm
+        rw [hcomp]
+        exact hlin.comp _ (Equiv.injective _)
+      basisHead_independent := fun j => by
+        have hlin : LinearIndependent k (bTm' j) := (bTm' j).linearIndependent
+        have hcomp : (fun x : ↥(Finset.univ.image (bTm' j)) => (x : Wm' j)) =
+            (bTm' j) ∘ (Equiv.ofBijective (fun a => (⟨bTm' j a, Finset.mem_image_of_mem _ (Finset.mem_univ a)⟩ : ↥(Finset.univ.image (bTm' j))))
+              ⟨fun a b h => (bTm' j).injective (congrArg Subtype.val h),
+               fun ⟨y, hy⟩ => by
+                 obtain ⟨a, -, rfl⟩ := Finset.mem_image.mp hy
+                 exact ⟨a, rfl⟩⟩).symm := by
+          funext x
+          have hx := (Equiv.apply_symm_apply
+            (Equiv.ofBijective (fun a => (⟨bTm' j a, Finset.mem_image_of_mem _ (Finset.mem_univ a)⟩ : ↥(Finset.univ.image (bTm' j))))
+              ⟨fun a b h => (bTm' j).injective (congrArg Subtype.val h),
+               fun ⟨y, hy⟩ => by
+                 obtain ⟨a, -, rfl⟩ := Finset.mem_image.mp hy
+                 exact ⟨a, rfl⟩⟩) x)
+          exact (congrArg Subtype.val hx).symm
+        rw [hcomp]
+        exact hlin.comp _ (Equiv.injective _)
+      map := fun j => (mapEquiv' j).toLinearMap }
+  refine ⟨W, W', fun i => (mapEquiv i).bijective, fun j => (mapEquiv' j).bijective, ?_⟩
+  refine ⟨{
+    π := g
+    α := α
+    β := β
+    α_maps := fun i y => by
+      constructor
+      · intro hy
+        obtain ⟨a', -, rfl⟩ := Finset.mem_image.mp hy
+        refine ⟨bTp i ((eTail i).symm a'),
+          Finset.mem_image_of_mem _ (Finset.mem_univ _), ?_⟩
+        simp [α]
+      · rintro ⟨x, hx, rfl⟩
+        obtain ⟨a, -, rfl⟩ := Finset.mem_image.mp hx
+        simp only [α, Module.Basis.equiv_apply]
+        exact Finset.mem_image_of_mem _ (Finset.mem_univ _)
+    β_maps := fun i y => by
+      constructor
+      · intro hy
+        obtain ⟨a', -, rfl⟩ := Finset.mem_image.mp hy
+        refine ⟨bTm i ((eHead i).symm a'),
+          Finset.mem_image_of_mem _ (Finset.mem_univ _), ?_⟩
+        simp [β]
+      · rintro ⟨x, hx, rfl⟩
+        obtain ⟨a, -, rfl⟩ := Finset.mem_image.mp hx
+        simp only [β, Module.Basis.equiv_apply]
+        exact Finset.mem_image_of_mem _ (Finset.mem_univ _)
+    commutes := fun i => by
+      apply (bTp i).ext
+      intro a
+      simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, W, W',
+        α, β, mapEquiv, mapEquiv', Module.Basis.equiv_apply]
+      have heq : eMap' (g i) (eTail i a) = eHead i (eMap i a) := by
+        have aux : ∀ (i' : ι) (hi : i' = i) (hgi : g i' = g i),
+            cast (congrArg (fun x => ↥(R'.basisHead x)) hgi)
+              (eHead i' (eMap i' ((eTail i').symm
+                (cast (congrArg (fun x => ↥(R'.basisTail x)) hgi.symm) (eTail i a))))) =
+            eHead i (eMap i a) := by
+          intro i' hi hgi
+          subst hi
+          simp
+        simpa only [eMap', Equiv.trans_apply, Equiv.cast_apply] using
+          aux (g.symm (g i)) (Equiv.symm_apply_apply g i) (Equiv.apply_symm_apply g (g i))
+      rw [heq]
+  }⟩
+
+omit [DecidableEq V] [DecidableEq ι] in
+/-- Theorem 6.3 (§6.4.3, p. 109): isomorphic `2k`-uniform dirhypergraphs
+equipped with algebraic representations `R` and `R'` admit isomorphic
+representations `W` and `W'` (constructed on the basis-spanned subspaces of
+`R` and `R'` via `exists_isomorphic_subrepresentations`). -/
+@[bretto "B6.4.3-thm" (page := 109) (status := proved) (fidelity := faithful)
+  (note := "proved via exists_isomorphic_subrepresentations on the basis-spanned subspaces of R and R'")]
+theorem exists_isomorphic_representations {k : Type w} [Field k]
+    {V' : Type*} {ι' : Type*} [Fintype ι'] [DecidableEq V'] [DecidableEq ι']
+    {H : DirHypergraph V ι} {H' : DirHypergraph V' ι'} {k0 : ℕ}
+    (hH : H.IsTwoKUniform k0) (hH' : H'.IsTwoKUniform k0)
+    (hiso : H.IsomorphicDir H')
+    {Vp Vm : ι → ModuleCat.{w} k} {V'p V'm : ι' → ModuleCat.{w} k}
+    (R : AlgebraicRepresentation H Vp Vm)
+    (R' : AlgebraicRepresentation H' V'p V'm) :
     ∃ (Wp : ι → ModuleCat.{w} k) (Wm : ι → ModuleCat.{w} k)
       (Wp' : ι' → ModuleCat.{w} k) (Wm' : ι' → ModuleCat.{w} k)
       (W : AlgebraicRepresentation H Wp Wm)
       (W' : AlgebraicRepresentation H' Wp' Wm'),
       Nonempty (AlgebraicRepresentationIso W W') := by
-  classical
-  obtain ⟨e⟩ := hiso
-  let g := e.edgeEquiv
-  let Wp' : ι' → ModuleCat.{w} k := fun j => Vp (g.symm j)
-  let Wm' : ι' → ModuleCat.{w} k := fun j => Vm (g.symm j)
-  let W' : AlgebraicRepresentation H' Wp' Wm' :=
-    { basisTail := fun j => R.basisTail (g.symm j)
-      basisHead := fun j => R.basisHead (g.symm j)
-      basisTail_card := fun j => by
-        have hcard := R.basisTail_card (g.symm j)
-        have himg := e.image_tail (g.symm j)
-        have hjj : g (g.symm j) = j := Equiv.apply_symm_apply g j
-        calc (R.basisTail (g.symm j)).card = (H.tail (g.symm j)).card := hcard
-          _ = (H'.tail (g (g.symm j))).card := by
-              rw [himg, Finset.card_image_of_injective _ e.vertEquiv.injective]
-          _ = (H'.tail j).card := by rw [hjj]
-      basisHead_card := fun j => by
-        have hcard := R.basisHead_card (g.symm j)
-        have himg := e.image_head (g.symm j)
-        have hjj : g (g.symm j) = j := Equiv.apply_symm_apply g j
-        calc (R.basisHead (g.symm j)).card = (H.head (g.symm j)).card := hcard
-          _ = (H'.head (g (g.symm j))).card := by
-              rw [himg, Finset.card_image_of_injective _ e.vertEquiv.injective]
-          _ = (H'.head j).card := by rw [hjj]
-      basisTail_independent := fun j => R.basisTail_independent (g.symm j)
-      basisHead_independent := fun j => R.basisHead_independent (g.symm j)
-      map := fun j => R.map (g.symm j) }
-  refine ⟨Vp, Vm, Wp', Wm', R, W', ?_⟩
-  let iso : AlgebraicRepresentationIso R W' :=
-    { π := g
-      α := fun i => castLinEquiv (M := Vp) (Equiv.symm_apply_apply g i).symm
-      β := fun i => castLinEquiv (M := Vm) (Equiv.symm_apply_apply g i).symm
-      α_maps := ?_
-      β_maps := ?_
-      commutes := ?_ }
-  · exact ⟨iso⟩
-  · intro i y
-    have hmem : ∀ {j i : ι} (hj : j = i) (y : Vp j),
-        y ∈ R.basisTail j ↔
-          ∃ x ∈ R.basisTail i,
-            castLinEquiv (M := Vp) (k := k) hj.symm x = y := by
-      intro j i hj y
-      subst hj
-      simp [castLinEquiv]
-    exact hmem (Equiv.symm_apply_apply g i) y
-  · intro i y
-    have hmem : ∀ {j i : ι} (hj : j = i) (y : Vm j),
-        y ∈ R.basisHead j ↔
-          ∃ x ∈ R.basisHead i,
-            castLinEquiv (M := Vm) (k := k) hj.symm x = y := by
-      intro j i hj y
-      subst hj
-      simp [castLinEquiv]
-    exact hmem (Equiv.symm_apply_apply g i) y
-  · intro i
-    have hcomm : ∀ {j i : ι} (hj : j = i),
-        ((castLinEquiv (M := Vm) (k := k) hj.symm).toLinearMap.comp (R.map i)) =
-        ((R.map j).comp (castLinEquiv (M := Vp) (k := k) hj.symm).toLinearMap) := by
-      intro j i hj
-      subst hj
-      simp [castLinEquiv]
-    exact hcomm (Equiv.symm_apply_apply g i)
+  obtain ⟨W, W', -, -, hisoW⟩ :=
+    exists_isomorphic_subrepresentations hH hH' hiso R R'
+  exact ⟨_, _, _, _, W, W', hisoW⟩
 
 /-! ## Acyclicity results (Lemma 6.3, Proposition 6.5) -/
 
