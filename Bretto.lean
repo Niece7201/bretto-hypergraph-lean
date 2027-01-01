@@ -23,6 +23,7 @@ import Bretto.Chapter5.Basic
 import Bretto.Chapter5.Statements
 import Bretto.Chapter5.Examples
 import Bretto.Chapter6.Basic
+import Bretto.Chapter6.DirectedAcyclicity
 import Bretto.Chapter6.Statements
 import Bretto.Chapter6.Examples
 import Bretto.Chapter7.Basic
