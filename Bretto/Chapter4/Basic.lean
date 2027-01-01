@@ -15463,6 +15463,7 @@ def HasIncidencePlanarEmbedding (H : MultiHypergraph V ι) : Prop :=
       curve q 0 = pt (Sum.inl ⟨q.2.val, H.edge_subset_verts q.1 q.2.property⟩) ∧
       curve q 1 = pt (Sum.inr q.1) ∧
       Set.InjOn (curve q) (Set.Icc 0 1) ∧
+      (∀ t ∈ Set.Ioo (0 : ℝ) 1, ∀ p, curve q t ≠ pt p) ∧
       ∀ (q' : Σ i : ι, ↥(H.edge i)) (t : ℝ), t ∈ Set.Icc (0 : ℝ) 1 →
         ∀ s : ℝ, s ∈ Set.Icc (0 : ℝ) 1 → q ≠ q' → curve q t = curve q' s →
           (curve q t = pt (Sum.inl ⟨q.2.val, H.edge_subset_verts q.1 q.2.property⟩) ∧
@@ -15527,7 +15528,7 @@ theorem isPlanarHypergraph_iff_isPlanarHypergraph_dual
       rfl
     refine ⟨pt', fun q t => curve (toH q) (1 - t), hpt', ?_⟩
     intro q
-    refine ⟨(hcurve (toH q)).1.comp (continuous_const.sub continuous_id), ?_, ?_, ?_, ?_⟩
+    refine ⟨(hcurve (toH q)).1.comp (continuous_const.sub continuous_id), ?_, ?_, ?_, ?_, ?_⟩
     · have h0 := (hcurve (toH q)).2.2.1
       show curve (toH q) (1 - 0) =
         pt' (Sum.inl ⟨q.2.val, (H.dual).edge_subset_verts q.1 q.2.property⟩)
@@ -15543,13 +15544,19 @@ theorem isPlanarHypergraph_iff_isPlanarHypergraph_dual
       have h' : curve (toH q) (1 - t) = curve (toH q) (1 - s) := hts
       have := (hcurve (toH q)).2.2.2.1 hm1 hm2 h'
       linarith
+    · intro t ht p
+      have hm : (1 - t) ∈ Set.Ioo (0 : ℝ) 1 :=
+        ⟨by linarith [ht.1, ht.2], by linarith [ht.1, ht.2]⟩
+      cases p with
+      | inl i => exact (hcurve (toH q)).2.2.2.2.1 (1 - t) hm (Sum.inr i.val)
+      | inr x => exact (hcurve (toH q)).2.2.2.2.1 (1 - t) hm (Sum.inl x)
     · intro q' t ht s hs hne heq
       have hinj : toH q ≠ toH q' := fun h => hne (htoH_inj h)
       have hm1 : (1 - t) ∈ Set.Icc (0 : ℝ) 1 :=
         ⟨by linarith [ht.1, ht.2], by linarith [ht.1, ht.2]⟩
       have hm2 : (1 - s) ∈ Set.Icc (0 : ℝ) 1 :=
         ⟨by linarith [hs.1, hs.2], by linarith [hs.1, hs.2]⟩
-      have hex := (hcurve (toH q)).2.2.2.2 (toH q') (1 - t) hm1
+      have hex := (hcurve (toH q)).2.2.2.2.2 (toH q') (1 - t) hm1
         (1 - s) hm2 hinj heq
       rcases hex with ⟨h1, h2⟩ | ⟨h1, h2⟩
       · right
@@ -15605,7 +15612,7 @@ theorem isPlanarHypergraph_iff_isPlanarHypergraph_dual
       exact heq_of_eq (Subtype.ext rfl)
     refine ⟨ptH, fun q t => curve (toDual q) (1 - t), hptH, ?_⟩
     intro q
-    refine ⟨(hcurve (toDual q)).1.comp (continuous_const.sub continuous_id), ?_, ?_, ?_, ?_⟩
+    refine ⟨(hcurve (toDual q)).1.comp (continuous_const.sub continuous_id), ?_, ?_, ?_, ?_, ?_⟩
     · have h0 := (hcurve (toDual q)).2.2.1
       show curve (toDual q) (1 - 0) =
         ptH (Sum.inl ⟨q.2.val, H.edge_subset_verts q.1 q.2.property⟩)
@@ -15621,13 +15628,19 @@ theorem isPlanarHypergraph_iff_isPlanarHypergraph_dual
       have h' : curve (toDual q) (1 - t) = curve (toDual q) (1 - s) := hts
       have := (hcurve (toDual q)).2.2.2.1 hm1 hm2 h'
       linarith
+    · intro t ht p
+      have hm : (1 - t) ∈ Set.Ioo (0 : ℝ) 1 :=
+        ⟨by linarith [ht.1, ht.2], by linarith [ht.1, ht.2]⟩
+      cases p with
+      | inl x => exact (hcurve (toDual q)).2.2.2.2.1 (1 - t) hm (Sum.inr x)
+      | inr i => exact (hcurve (toDual q)).2.2.2.2.1 (1 - t) hm (Sum.inl ⟨i, by simp [dual]⟩)
     · intro q' t ht s hs hne heq
       have hinj : toDual q ≠ toDual q' := fun h => hne (htoDual_inj h)
       have hm1 : (1 - t) ∈ Set.Icc (0 : ℝ) 1 :=
         ⟨by linarith [ht.1, ht.2], by linarith [ht.1, ht.2]⟩
       have hm2 : (1 - s) ∈ Set.Icc (0 : ℝ) 1 :=
         ⟨by linarith [hs.1, hs.2], by linarith [hs.1, hs.2]⟩
-      have hex := (hcurve (toDual q)).2.2.2.2 (toDual q') (1 - t) hm1
+      have hex := (hcurve (toDual q)).2.2.2.2.2 (toDual q') (1 - t) hm1
         (1 - s) hm2 hinj heq
       rcases hex with ⟨h1, h2⟩ | ⟨h1, h2⟩
       · right
