@@ -499,6 +499,20 @@ topological face theory of §4.6 in §21 below.
        `HasIncidencePlanarEmbedding`, removing the explicit `c ≤ f`
        counting hypothesis from the combinatorial version.
 
+    **Update (2026-12-31):** `Bretto/Chapter4/Faces.lean` now proves the
+    non-tautological **combinatorial Euler–Poincaré inequality and integer
+    genus identity** for arbitrary permutation pairs `(σ, α)` on a finite dart
+    set (Jacques 1968; Cori 1975; Walsh 1975):
+    `Hypermap.dartEulerChar_le` (`B4.13-hypermap-euler-ineq`, `χ_dart ≤ 2c`)
+    and `Hypermap.dartEulerChar_eq_two_sub_two_genus` (`B4.13-hypermap-genus`,
+    `χ_dart = 2c - 2g`), together with combinatorial hypermap duality
+    `Hypermap.dual` and face-count invariance `Hypermap.dual_faceCount`
+    (`B4.12-hypermap-dual-faces`). `HasIncidencePlanarEmbedding` also now
+    carries the interior-point guard `∀ t ∈ Set.Ioo 0 1, ∀ p, curve q t ≠ pt p`
+    forbidding curves from passing through isolated vertices or empty edges.
+    Extracting a rotation system from `HasIncidencePlanarEmbedding` and proving
+    Theorem 4.14(i)⇔(ii) remain open.
+
     Until then the public claim is: planarity is defined by property (iii)
     of Theorem 4.14; Proposition 4.12 is proved for that definition; and
     Proposition 4.13 is proved for the combinatorial rotation-system
@@ -645,13 +659,19 @@ topological face theory of §4.6 in §21 below.
       Lemma 6.2. Minimum-cost hyperflow / orientation (p. 95) are open
       problems in the book with no formal content.
 
-    - *Update (2026-12-20):* Theorem 6.3's literal existential statement is
-      proved by transporting `R` along the isomorphism, and the representation
-      isomorphism invariants (injectivity/surjectivity/bijectivity of the
-      representation maps) are proved; `repId`/`repZero` in
-      `Chapter6/Examples.lean` refute the printed "without loss of generality
-      `R ≅ R'`" step (ERRATA E22). Remark 6.1's two phenomena are witnessed
-      by `unbalancedEulerDir` (Eulerian but unbalanced) and
+    - *Update (2026-12-31):* E22 has been **retracted** after re-reading
+      `page-119.tex`–`page-120.tex`: Bretto's proof constructs isomorphic
+      sub-representations `W`, `W'` on the basis-spanned subspaces of `R` and
+      `R'` using `2k`-uniformity, which is now faithfully proved as
+      `exists_isomorphic_subrepresentations` (`B6.4.3-thm-subrep`), with
+      `exists_isomorphic_representations` (`B6.4.3-thm`) as a corollary.
+      In addition, `Bretto/Chapter6/DirectedAcyclicity.lean` adds the exact
+      directed-hypergraph acyclicity characterizations (topological ordering
+      `B6.1-cor-topological`, hereditary source hyperarcs
+      `B6.1-cor-hereditary-source`) replacing E9, plus
+      Gallo–Longo–Pallottino–Nguyen (1993) Theorems 4.1–4.2
+      (`B6.GLPN-thm4.1`, `B6.GLPN-thm4.2`). Remark 6.1's two phenomena are
+      witnessed by `unbalancedEulerDir` (Eulerian but unbalanced) and
       `balancedNotEulerDir` (balanced and connected but not Eulerian) in
       `Chapter6/Examples.lean`.
 

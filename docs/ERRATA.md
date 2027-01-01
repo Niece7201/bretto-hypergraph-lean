@@ -131,8 +131,14 @@ whose own proof is also omitted).
   acyclic, with nonempty disjoint limbs and no isolated vertices, yet has **no
   hypersource** because `tail e₀ ∩ tail e₁ = {0} ≠ ∅` with `tail e₀ ≠ tail e₁`.
 
-Both directions being refuted, no direction of Corollary 6.1 is stated as a
-theorem (`Bretto/Chapter6/Statements.lean`).
+Both directions being refuted, neither printed direction of Corollary 6.1 is
+stated as a theorem. The true directed-hypergraph acyclicity characterizations
+— topological ordering of hyperarcs (`B6.1-cor-topological`), hereditary
+source hyperarcs (`B6.1-cor-hereditary-source`), and source/sink hyperarc
+existence for acyclic nonempty dirhypergraphs — together with
+Gallo–Longo–Pallottino–Nguyen (1993) Theorems 4.1–4.2 (B-connectivity and
+super-connectivity vs. empty `s`-`t` cutsets) are proved in
+`Bretto/Chapter6/DirectedAcyclicity.lean`.
 
 Analysis: `GAPS.md` §23.
 
@@ -315,23 +321,26 @@ any `b₀` whose edge meets a vertex works (`raoCounter_exists_morphism`
 exhibits a morphism for the counterexample). The older star-cover statement
 is kept as the stronger-hypothesis corollary `B5.2-prop-star`.
 
-## E22. Theorem 6.3's proof assumes isomorphic `R` and `R'` without justification (§6.4.3, p. 109)
+## E22. *(RETRACTED — misreading of Bretto's proof, not a book error)* Theorem 6.3 (§6.4.3, pp. 109–110)
 
-The printed proof of Theorem 6.3 chooses basis bijections making diagram 6.1
-commute "without loss of generality", implicitly treating arbitrary algebraic
-representations `R` of `H` and `R'` of `H'` as isomorphic once `H ≅ H'`.
-That is false. In `Bretto/Chapter6/Examples.lean`, `repId` and `repZero` are
-representations of the one-arc dirhypergraph `0 → 1` over `ℚ` with the same
-underlying dirhypergraph and distinguished subspaces, but one representation
-map is the identity and the other is zero. They are not isomorphic
-(`repId_not_iso_repZero`), witnessed by injectivity of the representation map
-(`AlgebraicRepresentationIso.map_injective_iff`); nevertheless an isomorphic
-pair exists (`repId_repZero_exists_isomorphic`).
+Previously logged as an error claiming Bretto's proof treats arbitrary
+representations `R` and `R'` as isomorphic "without loss of generality".
+Re-reading `page-119.tex`–`page-120.tex` shows Bretto's proof does **not**
+claim `R ≅ R'`: it forms the basis-spanned subspaces `V'(e_i^±) ⊆ V(e_i^±)`
+and `V'(e'_j^±) ⊆ V(e'_j^±)` of `R` and `R'`, uses `2k`-uniformity
+(`|e_i^+| = |e_i^-|`) to choose **new** bijective linear maps `L_W`, `L_{W'}`
+between those subspaces, and constructs isomorphic sub-representations `W`
+and `W'` making diagram (6.1) commute. (The printed theorem statement is
+merely slightly underspecified in omitting "sub-representations with bijective
+maps".)
 
-The *existential* theorem statement is true and is proved in `Basic.lean`
-(`exists_isomorphic_representations`) by transporting a representation along
-the dirhypergraph isomorphism. The tag `B6.4.3-thm` is recorded with fidelity
-`corrected`.
+`Bretto/Chapter6/Basic.lean` now proves Bretto's actual sub-representation
+theorem (`exists_isomorphic_subrepresentations`, tag `B6.4.3-thm-subrep`),
+using `R`, `R'`, and `2k`-uniformity, and deduces the literal existential
+`exists_isomorphic_representations` (`B6.4.3-thm`, fidelity `faithful`) from
+it. `repId_not_iso_repZero` in `Bretto/Chapter6/Examples.lean` remains as a
+valid remark showing that arbitrary representations of isomorphic
+dirhypergraphs need not themselves be isomorphic.
 
 ## E23. Theorem 3.4's auxiliary-hypergraph proof has two gaps (§3.2.6, pp. 50–52)
 
